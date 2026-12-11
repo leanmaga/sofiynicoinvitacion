@@ -1,0 +1,96 @@
+'use client';
+import { useEffect, useRef } from 'react';
+import * as THREE from 'three';
+import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
+import { boda } from './datos';
+
+function figuraProvisional() {
+  const grupo = new THREE.Group();
+  function pieza(forma, color, x, y, z, inclinacion = 0) {
+    const malla = new THREE.Mesh(forma, new THREE.MeshStandardMaterial({color}));
+    malla.position.set(x, y, z);
+    malla.rotation.z = inclinacion;
+    grupo.add(malla);
+    return malla;
+  }
+  const piel = '#c89372', traje = '#39423f', vestido = '#fff6df';
+  pieza(new THREE.CylinderGeometry(.14,.48,.9,32),vestido,-.27,.45,0);
+  pieza(new THREE.CylinderGeometry(.15,.13,.35,24),vestido,-.27,1.03,0);
+  pieza(new THREE.CylinderGeometry(.19,.14,.58,24),traje,.25,.99,0);
+  for (const x of [.16,.34]) pieza(new THREE.CylinderGeometry(.077,.065,.72,16),traje,x,.36,0);
+  for (const [x,y] of [[-.27,1.38],[.25,1.49]]) {
+    pieza(new THREE.SphereGeometry(.16,24,20),piel,x,y,0);
+    pieza(new THREE.SphereGeometry(.165,24,20,0,Math.PI*2,0,1.32),'#593d32',x,y+.025,0);
+  }
+  pieza(new THREE.SphereGeometry(.1,16,12),'#593d32',-.37,1.44,-.09);
+  pieza(new THREE.CylinderGeometry(.055,.055,.4,12),piel,-.12,1.16,.12,-.95);
+  pieza(new THREE.CylinderGeometry(.068,.056,.39,12),traje,.11,1.19,.12,.98);
+  return grupo;
+}
+
+export default function Vals({pagina}) {
+  const panel = useRef(null);
+  useEffect(() => {
+    const nodo = panel.current;
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({alpha:true,antialias:true}); } catch { return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    nodo.appendChild(renderer.domElement);
+    const escena = new THREE.Scene(), camara = new THREE.PerspectiveCamera(32,1,.1,20);
+    camara.position.set(0,1.5,3.9);
+    camara.lookAt(0,.84,0);
+    escena.add(new THREE.HemisphereLight(0xfff5e5,0x998c85,2));
+    const luz = new THREE.DirectionalLight(0xffefd5,2);
+    luz.position.set(3,5,4);
+    escena.add(luz);
+    const baile = new THREE.Group(), pareja = figuraProvisional();
+    escena.add(baile);
+    baile.add(pareja);
+    let activo = true;
+    function liberar(objeto) {
+      objeto.traverse(m => {m.geometry?.dispose(); for(const mat of [].concat(m.material || [])) mat.dispose();});
+    }
+    const reposo = matchMedia('(prefers-reduced-motion: reduce)');
+    function dibujar(t = 0) {
+      baile.rotation.y = reposo.matches ? .2 : t*.00055;
+      baile.rotation.z = reposo.matches ? 0 : .035*Math.sin(t*.002);
+      renderer.render(escena,camara);
+    }
+    function movimiento() { renderer.setAnimationLoop(reposo.matches || document.hidden ? null : dibujar); dibujar(); }
+    const tamano = new ResizeObserver(() => {
+      renderer.setSize(nodo.clientWidth,nodo.clientHeight);
+      camara.aspect=nodo.clientWidth/nodo.clientHeight;
+      camara.updateProjectionMatrix();
+      dibujar();
+    });
+    tamano.observe(nodo);
+    if (boda.modeloPareja) new OBJLoader().load(boda.modeloPareja, objeto => {
+      if (!activo) { liberar(objeto); return; }
+      const caja = new THREE.Box3().setFromObject(objeto);
+      const alto = caja.max.y-caja.min.y;
+      if (!(alto>0)) { liberar(objeto); return; }
+      const centro = caja.getCenter(new THREE.Vector3());
+      objeto.scale.setScalar(1.68/alto);
+      objeto.position.set(-centro.x,-caja.min.y,-centro.z).multiplyScalar(1.68/alto);
+      baile.remove(pareja);
+      liberar(pareja);
+      baile.add(objeto);
+      dibujar();
+    },undefined,()=>{});
+    movimiento();
+    reposo.addEventListener('change',movimiento);
+    document.addEventListener('visibilitychange',movimiento);
+    return () => {
+      activo=false;
+      reposo.removeEventListener('change',movimiento);
+      document.removeEventListener('visibilitychange',movimiento);
+      tamano.disconnect();
+      renderer.setAnimationLoop(null);
+      liberar(escena);
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+  },[]);
+  return <div ref={panel} data-interior={pagina > 0} className="pareja-vals" aria-hidden="true" style={{'--avance':(pagina%2 ? 1 : 0),'--altura':(pagina%3)*4+'vh'}}/>;
+}
+

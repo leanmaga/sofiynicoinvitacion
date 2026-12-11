@@ -1,0 +1,123 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import {boda} from './datos';
+import Vals from './vals';
+import './book-intro.css';
+import './boda.css';
+
+
+const titulos=['Nos casamos','Nuestra historia','La cuenta regresiva','Las fechas','Un regalo','La banda sonora','El encuentro','Dress code','Notas','¿Nos acompañás?','Con todo nuestro amor'];
+function Musica(){
+ const audio=useRef(null);
+ const [suena,setSuena]=useState(false);
+ const [error,setError]=useState(false);
+ return <><audio ref={audio} src="/casamiento.mp3" loop preload="none" onPlay={()=>setSuena(true)} onPause={()=>setSuena(false)}/>
+ <button className="musica" aria-pressed={suena} onClick={()=>{setError(false);if(suena)audio.current.pause();else audio.current.play().catch(()=>setError(true))}}>{suena?'Pausar música':'♪ Música'}</button>{error && <span role="status">Música no disponible</span>}</>;
+}
+function Portada({cover,abriendo,abrir}){
+ return <div className="book-perspective"><button type="button" ref={cover} className={'enchanted-book album '+(abriendo?'abriendo':'')} onClick={abrir} aria-label="Abrir el libro de Sofi y Nico">
+   <span className="book-paper"/><span className="book-cover"><video className="film-portada" autoPlay muted loop playsInline poster="/fotos/galeria1.jpg" aria-hidden="true" src="/fotos/video1.mp4"/><span className="book-border">
+   <span className="fecha-tapa">{boda.fechaCorta}</span><span className="anillos" aria-hidden="true">⚭</span>
+   <span className="firma">Sofi &amp; Nico</span><span className="leyenda">Nuestro casamiento</span>
+   <span className="abrir">Abrir la invitación →</span></span></span></button></div>
+}function HeroBoda({heading}) {
+  return <div className="hero-invitacion">
+    <p className="leyenda">Nos casamos</p>
+    <h1 ref={heading} tabIndex={-1}>Sofi <i>&amp;</i> Nico</h1>
+    <time dateTime={boda.fecha}>{boda.fechaLarga}</time>
+    <p>Te elijo hoy y por el resto de mi vida.</p>
+    <a href="#seccion-1">Nuestra historia ↓</a>
+  </div>;
+}
+const fotosHistoria=['galeria1.jpg','galeria2.jpg','galeria3.jpg','galeria4.jpg','galeria5.JPG','galeria6.jpg','galeria7.jpg'];
+function Historia(){
+ const dialogo=useRef(null);
+ const [foto,setFoto]=useState(0);
+ return <><ol className="recuerdos">{fotosHistoria.map((archivo,i)=><li key={archivo}>
+   <span className="marca-recuerdo">{String(i+1).padStart(2,'0')}</span>
+   <button aria-label={`Ampliar recuerdo ${i+1}`} onClick={()=>{setFoto(i);dialogo.current.showModal()}}>
+     <img loading="lazy" src={'/fotos/'+archivo} alt={`Recuerdo ${i+1} de Sofi y Nico`}/>
+   </button></li>)}</ol>
+   <dialog ref={dialogo} className="foto-ampliada"><button onClick={()=>dialogo.current.close()}>Cerrar ×</button>
+   <img alt={`Recuerdo ${foto+1} de Sofi y Nico`} src={'/fotos/'+fotosHistoria[foto]}/></dialog></>;
+}
+function Consejos() {
+  const dialogo = useRef(null);
+  return <>
+    <button className="action" aria-haspopup="dialog" onClick={()=>dialogo.current.showModal()}>Tips y Notas</button>
+    <dialog className="looks tips" ref={dialogo} aria-label="Tips y Notas" onKeyDown={e=>e.stopPropagation()} onTouchStart={e=>e.stopPropagation()} onTouchEnd={e=>e.stopPropagation()}>
+      <div className="looks-bar"><h2>Tips y Notas</h2><button onClick={()=>dialogo.current.close()}>Cerrar ×</button></div>
+      <ul><li>¡Por favor ser puntuales!</li><li>Queremos que disfrutes de esta fiesta al máximo, por eso decidimos que sea un evento sólo para adultos.</li><li>{boda.fechaLimiteAsistencia ? `Confirmá tu asistencia hasta el ${boda.fechaLimiteAsistencia}.` : 'Confirmá tu asistencia cuando puedas.'}</li><li>Llevar abrigo para disfrutar de los espacios exteriores.</li><li>Olvidarse de todo, y ¡¡¡a disfrutar!!!</li></ul>
+    </dialog>
+  </>;
+}
+function EjemplosVestimenta() {
+  const dialogo = useRef(null);
+  return <>
+    <button className="action" aria-haspopup="dialog" onClick={() => dialogo.current.showModal()}>Ver ejemplos</button>
+    <dialog ref={dialogo} className="looks" aria-label="Ejemplos de elegante sport" onKeyDown={e=>e.stopPropagation()} onTouchStart={e=>e.stopPropagation()} onTouchEnd={e=>e.stopPropagation()}>
+      <div className="looks-bar"><span>Elegante sport</span><button autoFocus onClick={() => dialogo.current.close()}>Cerrar ×</button></div>
+      <img loading="lazy" width="1024" height="1536" src="/fotos/elegante-sport.webp" alt="Seis looks: blazer azul con pantalón beige, vestido terracota, traje verde salvia, mono bordó, blazer arena con pantalón oscuro y falda floral con blusa marfil."/>
+    </dialog>
+  </>
+}
+function Countdown(){const [now,set]=useState(null);useEffect(()=>{set(Date.now());const id=setInterval(()=>set(Date.now()),1000);return()=>clearInterval(id)},[]);const s=Math.max(0,Math.floor((Date.parse(boda.fecha)-(now??Date.parse(boda.fecha)))/1000));return <div className="count">{[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map((n,i)=><div key={i}><strong>{now===null?'—':String(n).padStart(2,'0')}</strong><small>{['días','horas','min','seg'][i]}</small></div>)}</div>}
+function Formulario({tipo}){const [estado,set]=useState('');async function enviar(e){e.preventDefault();const form=e.currentTarget;set('Enviando…');try{const r=await fetch('/api/respuestas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo,...Object.fromEntries(new FormData(form))})});if(!r.ok)throw Error();form.reset();set(tipo==='musica'?'¡Anotamos tu canción!':'¡Gracias! Guardamos tu respuesta.')}catch{set('No se pudo guardar. Volvé a intentar.')}}return <form onSubmit={enviar}><label>Tu nombre<input name="nombre" maxLength={200} placeholder={tipo==='musica'?'Ej. Sofi González':undefined} required/></label>{tipo==='musica'?<label>Canción y artista<input name="detalle" maxLength={200} placeholder="Ej. Perfect — Ed Sheeran" required/></label>:<label>Tu respuesta<select name="detalle"><option>Voy a estar</option><option>No puedo ir</option></select></label>}<button className="action" disabled={estado==='Enviando…'}>{tipo==='musica'?'Enviar canción':'Confirmar respuesta'}</button><span role="status">{estado}</span></form>}
+export default function Home(){
+ const [fase,setFase]=useState('portada');
+ const [pagina,setPagina]=useState(0);
+ const [copiado,setCopiado]=useState('');
+ const cover=useRef(null), tarjeta=useRef(null), heading=useRef(null);
+ useEffect(()=>{
+   if(fase!=='abriendo') return;
+   const libro=cover.current, panel=tarjeta.current;
+   libro.style.transform='none';
+   const r=libro.getBoundingClientRect();
+   const inicio=`translate(${r.left}px,${r.top}px) scale(${r.width/panel.clientWidth},${r.height/panel.clientHeight})`;
+   const zoom={duration:1250,delay:850,easing:'cubic-bezier(.65,0,.35,1)',fill:'both'};
+   const animaciones=[
+     panel.animate([{transform:inicio},{transform:'none'}],zoom),
+     libro.querySelector('.book-cover').animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-165deg)'}],{duration:1100,easing:'ease-in-out',fill:'both'}),
+     libro.animate([{transform:'none'},{transform:`translate(${-r.left}px,${-r.top}px) scale(${panel.clientWidth/r.width},${panel.clientHeight/r.height})` }],zoom)
+   ];
+   Promise.all(animaciones.map(a=>a.finished)).then(()=>setFase('abierta')).catch(()=>{});
+   return ()=>animaciones.forEach(a=>a.cancel());
+ },[fase]);
+ useEffect(()=>{
+   if(fase!=='abierta') return;
+   heading.current?.focus({preventScroll:true});
+   const observer=new IntersectionObserver(entries=>{
+     for(const entry of entries) if(entry.isIntersecting) setPagina(Number(entry.target.dataset.seccion));
+   },{root:tarjeta.current,rootMargin:'-30% 0px -40% 0px'});
+   tarjeta.current.querySelectorAll('[data-seccion]').forEach(el=>observer.observe(el));
+   return ()=>observer.disconnect();
+ },[fase]);
+ const secciones=[
+ <HeroBoda key="a" heading={heading}/>,
+ <Historia key="historia"/>,
+ <Countdown key="b"/>,
+ <div key="c" className="fechas-eventos">
+   <section><h2>Civil</h2><time dateTime="2027-02-16T11:15:00-03:00">{boda.civilFecha}</time><p>{boda.civilHorario}<br/>{boda.civilLugar}</p></section>
+   <section><h2>Fiesta</h2><time dateTime="2027-02-20">{boda.fechaLarga}</time><p>{boda.salon}<br/>Horario a confirmar</p></section>
+ </div>,
+ <div key="d"><p>El mejor regalo es compartir la mesa con vos.</p>{boda.alias && <>
+   <p>Si querés sumar un mimo para nuestra luna de miel, te dejamos el alias.</p><strong>{boda.alias}</strong>
+   <button className="action" onClick={async()=>{try{await navigator.clipboard.writeText(boda.alias);setCopiado('Alias copiado')}catch{setCopiado('Seleccioná el alias para copiarlo')}}}>Copiar alias</button><span role="status">{copiado}</span>
+ </>}</div>,
+ <div key="e"><p>¿Qué canción te haría salir a la pista? Ayudanos a escribir la banda sonora de esa noche.</p><Formulario tipo="musica"/></div>,
+ <div key="f"><strong>{boda.salon}</strong><h2 className="como-llegar">Cómo llegar</h2><div className="links"><a href={boda.googleMaps} target="_blank" rel="noreferrer">Google Maps ↗</a><a href={boda.waze} target="_blank" rel="noreferrer">Waze ↗</a></div></div>,
+ <div key="vestimenta" className="vestimenta"><span className="lazo" aria-hidden="true">◇</span><strong>Elegante sport</strong><p>Un toque de fiesta, algo que te haga sentir vos y zapatos con los que bailarías hasta la última canción.</p><EjemplosVestimenta/></div>,
+ <div key="notas" className="nota-invitados"><p>Si hay algo que debamos saber para que disfrutes la cena, contánoslo antes de la fiesta.</p><p>Y si sacás una foto de esas que nos hacen reír, guardánosla. Nos va a encantar ver la noche a través de tus ojos.</p><Consejos/></div>,
+ <div key="g"><p>Queremos guardarte un lugar en nuestra mesa.</p><Formulario tipo="asistencia"/></div>,
+ <footer key="h"><span className="final-firma" aria-hidden="true">S <i>&</i> N</span><p>Gracias por ser parte de nuestra historia.<br/>Nos vemos en el próximo capítulo.</p><strong>Sofi & Nico</strong></footer>
+ ];
+ return <main className="invitacion-scroll">
+   {fase!=='abierta' && <div className={'entrada '+fase}><Portada cover={cover} abrir={()=>setFase(matchMedia('(prefers-reduced-motion: reduce)').matches?'abierta':'abriendo')}/></div>}
+   {fase!=='portada' && <div ref={tarjeta} className={'tarjeta '+fase} inert={fase!=='abierta'}>
+     <div className="papel-continuo">{secciones.map((contenido,i)=><section data-seccion={i} key={titulos[i]} id={'seccion-'+i} className={'tramo pagina-'+i}>
+       {i!==0 && <h2>{titulos[i]}</h2>}{contenido}
+     </section>)}</div>
+     {fase==='abierta' && <><div className="audio-tarjeta"><Musica/></div><Vals pagina={pagina}/></>}
+   </div>}
+ </main>;
+}
