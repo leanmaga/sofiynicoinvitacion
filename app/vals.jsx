@@ -28,7 +28,7 @@ function figuraProvisional() {
   return grupo;
 }
 
-export default function Vals({pagina}) {
+export default function Vals({tarjeta}) {
   const panel = useRef(null);
   useEffect(() => {
     const nodo = panel.current;
@@ -51,12 +51,43 @@ export default function Vals({pagina}) {
       objeto.traverse(m => {m.geometry?.dispose(); for(const mat of [].concat(m.material || [])) mat.dispose();});
     }
     const reposo = matchMedia('(prefers-reduced-motion: reduce)');
+    const contenedor = tarjeta.current;
+    const papel = contenedor.querySelector('.papel-continuo');
+    const paradas = [...papel.querySelectorAll('[data-seccion]:not(:has(.recuerdos)), .recuerdos li')];
+    let centros = [];
+    let ancho = 0, alto = 0;
+    function ubicar() {
+      const centro = contenedor.scrollTop + contenedor.clientHeight / 2;
+      let tramo = centros.findIndex(y => y >= centro);
+      if (tramo < 0) tramo = centros.length - 1;
+      const anterior = Math.max(0, tramo - 1);
+      const distancia = centros[tramo] - centros[anterior];
+      const avance = distancia ? THREE.MathUtils.clamp((centro - centros[anterior]) / distancia, 0, 1) : 0;
+      const fase = anterior + avance;
+      const lado = reposo.matches ? 0 : (1 - Math.cos(Math.PI * fase)) / 2;
+      const altura = reposo.matches ? .58 : .58 - .28 * Math.sin(Math.PI * fase) ** 2;
+      nodo.style.transform = `translate3d(${ancho * lado}px,${alto * altura}px,0)`;
+    }
+    function medir() {
+      const origen = contenedor.getBoundingClientRect().top - contenedor.scrollTop;
+      centros = paradas.map(el => {
+        const rect = el.getBoundingClientRect();
+        return rect.top - origen + rect.height / 2;
+      });
+      ancho = Math.max(0, contenedor.clientWidth - nodo.offsetWidth);
+      alto = Math.max(0, contenedor.clientHeight - nodo.offsetHeight);
+      ubicar();
+    }
+    contenedor.addEventListener('scroll', ubicar, {passive:true});
+    const recorrido = new ResizeObserver(medir);
+    [contenedor, papel, nodo, ...paradas].forEach(el => recorrido.observe(el));
+    medir();
     function dibujar(t = 0) {
       baile.rotation.y = reposo.matches ? .2 : t*.00055;
       baile.rotation.z = reposo.matches ? 0 : .035*Math.sin(t*.002);
       renderer.render(escena,camara);
     }
-    function movimiento() { renderer.setAnimationLoop(reposo.matches || document.hidden ? null : dibujar); dibujar(); }
+    function movimiento() { ubicar(); renderer.setAnimationLoop(reposo.matches || document.hidden ? null : dibujar); dibujar(); }
     const tamano = new ResizeObserver(() => {
       renderer.setSize(nodo.clientWidth,nodo.clientHeight);
       camara.aspect=nodo.clientWidth/nodo.clientHeight;
@@ -84,13 +115,14 @@ export default function Vals({pagina}) {
       activo=false;
       reposo.removeEventListener('change',movimiento);
       document.removeEventListener('visibilitychange',movimiento);
+      recorrido.disconnect();
+      contenedor.removeEventListener('scroll', ubicar);
       tamano.disconnect();
       renderer.setAnimationLoop(null);
       liberar(escena);
       renderer.dispose();
       renderer.domElement.remove();
     };
-  },[]);
-  return <div ref={panel} data-interior={pagina > 0} className="pareja-vals" aria-hidden="true" style={{'--avance':(pagina%2 ? 1 : 0),'--altura':(pagina%3)*4+'vh'}}/>;
+  },[tarjeta]);
+  return <div ref={panel} className="pareja-vals" aria-hidden="true"/>;
 }
-

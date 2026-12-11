@@ -65,7 +65,6 @@ function Countdown(){const [now,set]=useState(null);useEffect(()=>{set(Date.now(
 function Formulario({tipo}){const [estado,set]=useState('');async function enviar(e){e.preventDefault();const form=e.currentTarget;set('Enviando…');try{const r=await fetch('/api/respuestas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo,...Object.fromEntries(new FormData(form))})});if(!r.ok)throw Error();form.reset();set(tipo==='musica'?'¡Anotamos tu canción!':'¡Gracias! Guardamos tu respuesta.')}catch{set('No se pudo guardar. Volvé a intentar.')}}return <form onSubmit={enviar}><label>Tu nombre<input name="nombre" maxLength={200} placeholder={tipo==='musica'?'Ej. Sofi González':undefined} required/></label>{tipo==='musica'?<label>Canción y artista<input name="detalle" maxLength={200} placeholder="Ej. Perfect — Ed Sheeran" required/></label>:<label>Tu respuesta<select name="detalle"><option>Voy a estar</option><option>No puedo ir</option></select></label>}<button className="action" disabled={estado==='Enviando…'}>{tipo==='musica'?'Enviar canción':'Confirmar respuesta'}</button><span role="status">{estado}</span></form>}
 export default function Home(){
  const [fase,setFase]=useState('portada');
- const [pagina,setPagina]=useState(0);
  const [copiado,setCopiado]=useState('');
  const cover=useRef(null), tarjeta=useRef(null), heading=useRef(null);
  useEffect(()=>{
@@ -86,11 +85,6 @@ export default function Home(){
  useEffect(()=>{
    if(fase!=='abierta') return;
    heading.current?.focus({preventScroll:true});
-   const observer=new IntersectionObserver(entries=>{
-     for(const entry of entries) if(entry.isIntersecting) setPagina(Number(entry.target.dataset.seccion));
-   },{root:tarjeta.current,rootMargin:'-30% 0px -40% 0px'});
-   tarjeta.current.querySelectorAll('[data-seccion]').forEach(el=>observer.observe(el));
-   return ()=>observer.disconnect();
  },[fase]);
  const secciones=[
  <HeroBoda key="a" heading={heading}/>,
@@ -117,7 +111,7 @@ export default function Home(){
      <div className="papel-continuo">{secciones.map((contenido,i)=><section data-seccion={i} key={titulos[i]} id={'seccion-'+i} className={'tramo pagina-'+i}>
        {i!==0 && <h2>{titulos[i]}</h2>}{contenido}
      </section>)}</div>
-     {fase==='abierta' && <><div className="audio-tarjeta"><Musica/></div><Vals pagina={pagina}/></>}
+     {fase==='abierta' && <><div className="audio-tarjeta"><Musica/></div><Vals tarjeta={tarjeta}/></>}
    </div>}
  </main>;
 }
