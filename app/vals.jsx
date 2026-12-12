@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
+import { crearNovios } from './novios';
 import { boda } from './datos';
 
 function figuraProvisional() {
@@ -28,7 +29,7 @@ function figuraProvisional() {
   return grupo;
 }
 
-function ParejaLocal() {
+function ParejaLocal({vals}) {
   const panel = useRef(null);
   useEffect(() => {
     const nodo = panel.current;
@@ -43,7 +44,8 @@ function ParejaLocal() {
     const luz = new THREE.DirectionalLight(0xffefd5,2);
     luz.position.set(3,5,4);
     escena.add(luz);
-    const baile = new THREE.Group(), pareja = figuraProvisional();
+    const bailarines = vals ? crearNovios() : null;
+    const baile = new THREE.Group(), pareja = bailarines?.grupo ?? figuraProvisional();
     escena.add(baile);
     baile.add(pareja);
     let activo = true;
@@ -52,7 +54,8 @@ function ParejaLocal() {
     }
     const reposo = matchMedia('(prefers-reduced-motion: reduce)');
     function dibujar(t = 0) {
-      baile.rotation.y = reposo.matches ? .2 : t*.00055;
+      if (bailarines) bailarines.animar(reposo.matches ? 0 : t/1000);
+      baile.rotation.y = reposo.matches || vals ? .2 : t*.00055;
       baile.rotation.z = reposo.matches ? 0 : .035*Math.sin(t*.002);
       renderer.render(escena,camara);
     }
@@ -64,7 +67,7 @@ function ParejaLocal() {
       dibujar();
     });
     tamano.observe(nodo);
-    if (boda.modeloPareja) new OBJLoader().load(boda.modeloPareja, objeto => {
+    if (!vals && boda.modeloPareja) new OBJLoader().load(boda.modeloPareja, objeto => {
       if (!activo) { liberar(objeto); return; }
       const caja = new THREE.Box3().setFromObject(objeto);
       const alto = caja.max.y-caja.min.y;
@@ -90,11 +93,11 @@ function ParejaLocal() {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  },[]);
+  },[vals]);
   return <div ref={panel} className="figura-local"/>;
 }
 
-export default function Vals({tarjeta, chibi}) {
+export default function Vals({tarjeta, variante}) {
   const panel = useRef(null);
   useEffect(() => {
     const nodo = panel.current;
@@ -138,7 +141,7 @@ export default function Vals({tarjeta, chibi}) {
     };
   },[tarjeta]);
   return <div ref={panel} className="pareja-vals" aria-hidden="true">
-    {chibi ? <iframe title="Pareja de novios chibi" tabIndex={-1} allow="autoplay; fullscreen"
-      src="https://sketchfab.com/models/a61973cd37844bc691739fa2574edc59/embed?autostart=1&transparent=1&ui_controls=0&ui_infos=0&ui_hint=0&ui_stop=0" /> : <ParejaLocal/>}
+    {variante === 'chibi' ? <iframe title="Pareja de novios chibi" tabIndex={-1} allow="autoplay; fullscreen"
+      src="https://sketchfab.com/models/a61973cd37844bc691739fa2574edc59/embed?autostart=1&transparent=1&ui_controls=0&ui_infos=0&ui_hint=0&ui_stop=0" /> : <ParejaLocal vals={variante === 'vals'}/>}
   </div>;
 }

@@ -64,8 +64,8 @@ function EjemplosVestimenta() {
 function Countdown(){const [now,set]=useState(null);useEffect(()=>{set(Date.now());const id=setInterval(()=>set(Date.now()),1000);return()=>clearInterval(id)},[]);const s=Math.max(0,Math.floor((Date.parse(boda.fecha)-(now??Date.parse(boda.fecha)))/1000));return <div className="count">{[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map((n,i)=><div key={i}><strong>{now===null?'—':String(n).padStart(2,'0')}</strong><small>{['días','horas','min','seg'][i]}</small></div>)}</div>}
 function Formulario({tipo}){const [estado,set]=useState('');async function enviar(e){e.preventDefault();const form=e.currentTarget;set('Enviando…');try{const r=await fetch('/api/respuestas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo,...Object.fromEntries(new FormData(form))})});if(!r.ok)throw Error();form.reset();set(tipo==='musica'?'¡Anotamos tu canción!':'¡Gracias! Guardamos tu respuesta.')}catch{set('No se pudo guardar. Volvé a intentar.')}}return <form onSubmit={enviar}><label>Tu nombre<input name="nombre" maxLength={200} placeholder={tipo==='musica'?'Ej. Sofi González':undefined} required/></label>{tipo==='musica'?<label>Canción y artista<input name="detalle" maxLength={200} placeholder="Ej. Perfect — Ed Sheeran" required/></label>:<label>Tu respuesta<select name="detalle"><option>Voy a estar</option><option>No puedo ir</option></select></label>}<button className="action" disabled={estado==='Enviando…'}>{tipo==='musica'?'Enviar canción':'Confirmar respuesta'}</button><span role="status">{estado}</span></form>}
 export default function Home(){
- const [chibi,setChibi]=useState(false);
- useEffect(()=>{setChibi(new URLSearchParams(window.location.search).get('pareja')==='chibi')},[]);
+ const [variante,setVariante]=useState(null);
+ useEffect(()=>{setVariante(new URLSearchParams(window.location.search).get('pareja'))},[]);
  const [fase,setFase]=useState('portada');
  const [copiado,setCopiado]=useState('');
  const cover=useRef(null), tarjeta=useRef(null), heading=useRef(null);
@@ -105,7 +105,7 @@ export default function Home(){
  <div key="vestimenta" className="vestimenta"><span className="lazo" aria-hidden="true">◇</span><strong>Elegante sport</strong><p>Un toque de fiesta, algo que te haga sentir vos y zapatos con los que bailarías hasta la última canción.</p><EjemplosVestimenta/></div>,
  <div key="notas" className="nota-invitados"><p>Si hay algo que debamos saber para que disfrutes la cena, contánoslo antes de la fiesta.</p><p>Y si sacás una foto de esas que nos hacen reír, guardánosla. Nos va a encantar ver la noche a través de tus ojos.</p><Consejos/></div>,
  <div key="g"><p>Queremos guardarte un lugar en nuestra mesa.</p><Formulario tipo="asistencia"/></div>,
- <footer key="h"><span className="final-firma" aria-hidden="true">S <i>&</i> N</span><p>Gracias por ser parte de nuestra historia.<br/>Nos vemos en el próximo capítulo.</p><strong>Sofi & Nico</strong>{chibi && <p className="credito-modelo"><a href="https://sketchfab.com/3d-models/pareja-de-novios-chibi-a61973cd37844bc691739fa2574edc59">Pareja de novios chibi</a> de <a href="https://sketchfab.com/cesar.ruizdiaz">cesar.ruizdiaz</a> en Sketchfab</p>}</footer>
+ <footer key="h"><span className="final-firma" aria-hidden="true">S <i>&</i> N</span><p>Gracias por ser parte de nuestra historia.<br/>Nos vemos en el próximo capítulo.</p><strong>Sofi & Nico</strong>{variante === 'chibi' && <p className="credito-modelo"><a href="https://sketchfab.com/3d-models/pareja-de-novios-chibi-a61973cd37844bc691739fa2574edc59">Pareja de novios chibi</a> de <a href="https://sketchfab.com/cesar.ruizdiaz">cesar.ruizdiaz</a> en Sketchfab</p>}</footer>
  ];
  return <main className="invitacion-scroll">
    {fase!=='abierta' && <div className={'entrada '+fase}><Portada cover={cover} abrir={()=>setFase(matchMedia('(prefers-reduced-motion: reduce)').matches?'abierta':'abriendo')}/></div>}
@@ -113,7 +113,7 @@ export default function Home(){
      <div className="papel-continuo">{secciones.map((contenido,i)=><section data-seccion={i} key={titulos[i]} id={'seccion-'+i} className={'tramo pagina-'+i}>
        {i!==0 && <h2>{titulos[i]}</h2>}{contenido}
      </section>)}</div>
-     {fase==='abierta' && <><div className="audio-tarjeta"><Musica/></div><Vals tarjeta={tarjeta} chibi={chibi}/></>}
+     {fase==='abierta' && <><div className="audio-tarjeta"><Musica/></div><Vals tarjeta={tarjeta} variante={variante}/></>}
    </div>}
  </main>;
 }
