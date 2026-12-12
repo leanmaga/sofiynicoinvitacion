@@ -136,3 +136,6 @@ main,.atmosfera {background:#f2e6df}
 }
 
 .pareja-vals {position:fixed;top:0;left:0;z-index:4;pointer-events:none;width:clamp(145px,28vw,370px);max-width:45vh;aspect-ratio:1;will-change:transform;filter:drop-shadow(0 6px 5px #60453733)}
+.pareja-vals iframe,.pareja-vals .figura-local {display:block;width:100%;height:100%;border:0;background:transparent}
+.credito-modelo {font:13px/1.5 var(--interfaz)}
+.credito-modelo a {color:inherit;text-decoration:underline}
