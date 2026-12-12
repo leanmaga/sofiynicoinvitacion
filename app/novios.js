@@ -18,32 +18,59 @@ export function crearNovios() {
     parte.position.set(x,y,z);
     return parte;
   }
-  const piel='#e2aa88', pelo='#503633', marfil='#fff4dc', traje='#324653', rosa='#bb6977';
+  function trazo(padre,color,puntos,radio) {
+    const curva=new THREE.CatmullRomCurve3(puntos.map(p=>new THREE.Vector3(...p)));
+    const tubo=new THREE.Mesh(new THREE.TubeGeometry(curva,18,radio,7,false),materiales.get(color));
+    padre.add(tubo);
+  }
+  const marfil='#fff4e6', traje='#253448', rosa='#bb6977';
   function persona(novia) {
+    const piel=novia?'#dfac95':'#d5a28a';
+    const pelo=novia?'#3c2b32':'#473e40';
     const lado=novia ? -1 : 1;
     const cuerpo=articulacion(grupo,lado*.28,0,0);
     cuerpo.rotation.y=-lado*1.15;
     const cabeza=articulacion(cuerpo,0,1.19,0);
-    ovalo(cabeza,piel,0,0,0,.263,.267,.24);
-    ovalo(cabeza,pelo,0,.13,-.035,.265,.166,.237);
-    for (const signo of [-1,1]) {
-      ovalo(cabeza,'#332726',signo*.095,.007,.218,.025,.036,.016);
-      ovalo(cabeza,'#fffaf1',signo*.095-.006,.019,.232,.008,.009,.006);
-      ovalo(cabeza,'#d58a7d',signo*.139,-.051,.199,.041,.014,.009);
+    const alturaCara=novia?.264:.278;
+    ovalo(cabeza,piel,0,0,0,.255,alturaCara,.231);
+    for(const signo of [-1,1]) {
+      ovalo(cabeza,piel,signo*.246,-.012,-.004,.043,.062,.03);
+      ovalo(cabeza,'#382b2e',signo*.096,.009,.213,novia?.034:.031,novia?.031:.026,.018);
+      ovalo(cabeza,'#fffaf1',signo*.096-.008,.019,.23,.008,.008,.004);
+      ovalo(cabeza,pelo,signo*.098,.069,.211,.052,novia?.009:.014,.011).rotation.z=signo*.10;
     }
-    const labios=ovalo(cabeza,'#a66158',0,-.084,.219,.032,.009,.008);
-    labios.rotation.z=.08;
+    ovalo(cabeza,piel,0,-.035,.223,novia?.030:.036,.036,.029);
+    const labios=novia?'#af6269':'#a46a65';
+    ovalo(cabeza,labios,0,-.102,.212,.018,.008,.006);
+    trazo(cabeza,labios,[[-.050,-.09,.207],[0,-.102,.215],[.05,-.087,.207]],.006);
+    // El casquete sigue la curvatura de la cabeza y deja la frente despejada.
+    const casco=new THREE.Mesh(new THREE.SphereGeometry(1,32,20,0,Math.PI*2,0,novia?1.16:1.05),materiales.get(pelo));
+    casco.scale.set(.258,alturaCara+.006,.235);
+    casco.rotation.x=-.19;
+    cabeza.add(casco);
     ovalo(cuerpo,novia?marfil:traje,0,.78,0,.17,.245,.125);
     let falda;
     if(novia) {
       falda=articulacion(cuerpo,0,.67,0);
-      ovalo(falda,marfil,0,-.22,0,.26,.30,.24);
-      ovalo(falda,'#f4dfc4',0,-.39,-.015,.302,.15,.27);
-      ovalo(cabeza,pelo,0,.19,-.19,.14,.14,.12);
-      ovalo(cabeza,'#f1e5dc',0,-.06,-.22,.197,.35,.075);
-      for(let i=-2;i<=2;i++) ovalo(cabeza,marfil,i*.062,.209,.11,.036,.033,.031);
+      const perfil=[[.09,.03],[.14,-.09],[.19,-.22],[.265,-.40],[.30,-.48],[.28,-.49]];
+      const vestido=new THREE.Mesh(new THREE.LatheGeometry(perfil.reverse().map(([r,y])=>new THREE.Vector2(r,y)),48),materiales.get(marfil));
+      falda.add(vestido);
+      ovalo(cuerpo,'#ccaa90',0,.67,0,.142,.023,.111);
+      ovalo(cabeza,pelo,0,-.074,-.125,.259,.32,.154);
+      for(const signo of [-1,1]){
+        const mechon=ovalo(cabeza,pelo,signo*.206,-.041,.04,.083,.25,.115);
+        mechon.rotation.z=signo*.13;
+        trazo(cabeza,pelo,[[.034,.251,.085],[signo*.105,.202,.143],[signo*.19,.115,.156],[signo*.225,-.03,.127]],.029);
+        ovalo(cabeza,'#ead3ab',signo*.24,-.083,.055,.016,.021,.014);
+      }
+      // El velo cae por detrás y conserva visible la raya del cabello.
+      ovalo(cabeza,'#f1e5dc',0,-.17,-.246,.209,.329,.049);
+      for(let i=0;i<3;i++) ovalo(cabeza,marfil,-.218+i*.021,.103+i*.02,.137,.018,.018,.015);
     } else {
       ovalo(cuerpo,marfil,0,.865,.106,.073,.111,.027);
+      for(const signo of [-1,1]) {
+        ovalo(cuerpo,'#35465d',signo*.078,.855,.10,.031,.094,.026).rotation.z=-signo*.40;
+      }
       for(const signo of [-1,1]) ovalo(cuerpo,rosa,signo*.029,.938,.127,.031,.019,.015);
     }
     const piernas=[], brazos=[];
