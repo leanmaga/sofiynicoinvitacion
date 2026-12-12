@@ -91,9 +91,20 @@ main,.atmosfera {background:#f2e6df}
 .tramo > h2 {font:500 clamp(39px,5.7vw,68px)/1 var(--editorial);letter-spacing:-.035em;color:var(--vino);margin-bottom:27px;text-wrap:balance}
 .tramo p {max-width:43ch;margin:12px auto 20px;text-wrap:pretty}
 .tramo + .tramo::before {width:72px;height:5px;background:linear-gradient(var(--laton),var(--laton)) center/100% 1px no-repeat,radial-gradient(circle,var(--laton) 2px,transparent 3px);margin-bottom:23px}
-.tramo.pagina-2,.tramo.pagina-9 {background:#f3e6dc}
-.tramo.pagina-10 {background:#50343f;color:#fff4e3;padding-bottom:max(90px,env(safe-area-inset-bottom))}
-.pagina-10 > h2,.pagina-10 .final-firma {color:#f8e2c8}
+.papel-continuo {max-width:none}
+.papel-continuo > .tramo {
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  align-content:center;
+  grid-template-columns:minmax(0,1fr);
+  padding-inline:max(clamp(18px,6vw,70px),calc((100% - 820px)/2));
+  background:var(--papel);
+}
+.papel-continuo > .tramo:nth-child(even) {background:#ded2ed}
+.papel-continuo > .pagina-0 {padding:0;align-content:stretch}
+.tramo .recuerdos,.tramo .count {width:100%}
+.pagina-10 .final-firma {color:var(--vino)}
 .recuerdos {max-width:740px;margin:35px auto 0}
 .recuerdos li {padding-block:16px}
 .recuerdos button {padding:7px 7px 15px;transform:rotate(-2deg);transition:transform .25s ease}
