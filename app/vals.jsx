@@ -118,8 +118,8 @@ export default function Vals({tarjeta, variante}) {
       const lado = reposo.matches ? 0 : (1 - Math.cos(Math.PI * fase)) / 2;
       const cruce = Math.sin(Math.PI * fase) ** 2;
       const angosto = contenedor.clientWidth < 1050;
-      const base = angosto ? .15 : .58;
-      const altura = reposo.matches ? base : base - (angosto ? .12 : .32) * cruce;
+      const base = angosto ? .082 : .58;
+      const altura = reposo.matches ? base : base - (angosto ? .065 : .32) * cruce;
       nodo.style.transform = `translate3d(${ancho * lado}px,${alto * altura}px,0)`;
     }
     function medir() {

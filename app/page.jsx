@@ -116,7 +116,7 @@ export default function Home(){
      const titulo = elemento.matches('h2');
      const entrada = animate(elemento, {
        opacity: [0, 1],
-       transform: [titulo ? 'translateY(20px)' : 'translateY(14px) scale(.97)', 'none']
+       transform: [titulo ? 'translateY(20px) scale(1)' : 'translateY(14px) scale(0.97)', 'translateY(0px) scale(1)']
      }, {duration: titulo ? .75 : .6, ease: [.22, 1, .36, 1]});
      animaciones.add(entrada);
      entrada.then(() => animaciones.delete(entrada));
