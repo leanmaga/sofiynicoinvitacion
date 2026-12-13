@@ -6,12 +6,12 @@ import './book-intro.css';
 import './boda.css';
 
 
-const titulos=['Nos casamos','Nuestra historia','Cuenta regresiva','Civil y fiesta','Un regalo','Nuestra playlist','C�mo llegar','C�mo nos vestimos','Para tener en cuenta','�Nos acompa��s?','Con todo nuestro amor'];
+const titulos=['Nos casamos','Nuestra historia','Cuenta regresiva','Civil y fiesta','Un regalo','Nuestra playlist','Cómo llegar','Cómo nos vestimos','Para tener en cuenta','¿Nos acompañás?','Con todo nuestro amor'];
 
 function Navegacion() {
-  return <nav className="accesos-boda" aria-label="Accesos de la invitaci�n">
+  return <nav className="accesos-boda" aria-label="Accesos de la invitación">
     <a href="#seccion-3">Fechas</a>
-    <a href="#seccion-6">Ubicaci�n</a>
+    <a href="#seccion-6">Ubicación</a>
     <a href="#seccion-9">Confirmar asistencia</a>
   </nav>;
 }
@@ -25,7 +25,7 @@ function Musica(){
 function Portada({cover,abriendo,abrir}){
  return <div className="book-perspective"><button type="button" ref={cover} className={'enchanted-book album '+(abriendo?'abriendo':'')} onClick={abrir} aria-label="Abrir el libro de Sofi y Nico">
    <span className="book-paper"/><span className="book-cover"><video className="film-portada" autoPlay muted loop playsInline poster="/fotos/galeria1.jpg" aria-hidden="true" src="/fotos/video1.mp4"/><span className="book-border">
-   <span className="fecha-tapa">{boda.fechaCorta}</span><span className="anillos" aria-hidden="true">⚭</span>
+   <span className="fecha-tapa">{boda.fechaCorta}</span><span className="anillos" aria-hidden="true"></span>
    <span className="firma">Sofi &amp; Nico</span><span className="leyenda">Nuestro casamiento</span>
    <span className="abrir">Abrir la invitación →</span></span></span></button></div>
 }function HeroBoda({heading}) {
@@ -49,7 +49,16 @@ function Historia(){
    <button aria-label={`Ampliar recuerdo ${i+1}`} onClick={()=>{setFoto(i);dialogo.current.showModal()}}>
      <img loading="lazy" src={'/fotos/'+archivo} alt={`Recuerdo ${i+1} de Sofi y Nico`}/>
    </button></li>)}</ol>
-   <dialog ref={dialogo} className="foto-ampliada"><button onClick={()=>dialogo.current.close()}>Cerrar ×</button>
+   <dialog ref={dialogo} className="foto-ampliada" aria-label="Fotos de Sofi y Nico" onKeyDown={evento=>{
+     if(evento.key==='ArrowLeft') avanzar(-1);
+     if(evento.key==='ArrowRight') avanzar(1);
+   }}>
+   <div className="controles-fotos">
+     <button aria-label="Foto anterior" onClick={()=>avanzar(-1)}>&larr;</button>
+     <span aria-live="polite">{foto+1} / {fotosHistoria.length}</span>
+     <button aria-label="Foto siguiente" onClick={()=>avanzar(1)}>&rarr;</button>
+     <button onClick={()=>dialogo.current.close()}>Cerrar &times;</button>
+   </div>
    <img alt={`Recuerdo ${foto+1} de Sofi y Nico`} src={'/fotos/'+fotosHistoria[foto]}/></dialog></>;
 }
 function Consejos() {
@@ -112,7 +121,7 @@ export default function Home(){
    <button className="action" onClick={async()=>{try{await navigator.clipboard.writeText(boda.alias);setCopiado('Alias copiado')}catch{setCopiado('Seleccioná el alias para copiarlo')}}}>Copiar alias</button><span role="status">{copiado}</span>
  </>}</div>,
  <div key="e"><p>¿Qué canción te haría salir a la pista? Ayudanos a escribir la banda sonora de esa noche.</p><Formulario tipo="musica"/></div>,
- <div key="f"><strong>{boda.salon}</strong><h2 className="como-llegar">Cómo llegar</h2><div className="links"><a href={boda.googleMaps} target="_blank" rel="noreferrer">Google Maps ↗</a><a href={boda.waze} target="_blank" rel="noreferrer">Waze ↗</a></div></div>,
+ <div key="f"><p className="nombre-salon">{boda.salon}</p><div className="links"><a href={boda.googleMaps} target="_blank" rel="noreferrer">Google Maps ↗</a><a href={boda.waze} target="_blank" rel="noreferrer">Waze ↗</a></div></div>,
  <div key="vestimenta" className="vestimenta"><span className="lazo" aria-hidden="true">◇</span><strong>Elegante sport</strong><p>Un toque de fiesta, algo que te haga sentir vos y zapatos con los que bailarías hasta la última canción.</p><EjemplosVestimenta/></div>,
  <div key="notas" className="nota-invitados"><p>Si hay algo que debamos saber para que disfrutes la cena, contánoslo antes de la fiesta.</p><p>Y si sacás una foto de esas que nos hacen reír, guardánosla. Nos va a encantar ver la noche a través de tus ojos.</p><Consejos/></div>,
  <div key="g"><p>Queremos guardarte un lugar en nuestra mesa.</p><Formulario tipo="asistencia"/></div>,
