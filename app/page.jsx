@@ -6,7 +6,15 @@ import './book-intro.css';
 import './boda.css';
 
 
-const titulos=['Nos casamos','Nuestra historia','La cuenta regresiva','Las fechas','Un regalo','La banda sonora','El encuentro','Dress code','Notas','Â¿Nos acompaÃ±Ã¡s?','Con todo nuestro amor'];
+const titulos=['Nos casamos','Nuestra historia','Cuenta regresiva','Civil y fiesta','Un regalo','Nuestra playlist','Cómo llegar','Cómo nos vestimos','Para tener en cuenta','¿Nos acompañás?','Con todo nuestro amor'];
+
+function Navegacion() {
+  return <nav className="accesos-boda" aria-label="Accesos de la invitación">
+    <a href="#seccion-3">Fechas</a>
+    <a href="#seccion-6">Ubicación</a>
+    <a href="#seccion-9">Confirmar asistencia</a>
+  </nav>;
+}
 function Musica(){
  const audio=useRef(null);
  const [suena,setSuena]=useState(false);
