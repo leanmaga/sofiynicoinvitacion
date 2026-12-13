@@ -113,7 +113,7 @@ main,.atmosfera {background:#f2e6df}
 .tramo .lazo {color:inherit}
 .papel-continuo > .pagina-0 {padding:0;align-content:stretch}
 .tramo .recuerdos,.tramo .count {width:100%}
-.pagina-10 .final-firma {color:var(--vino)}
+.tramo footer .final-firma {color:inherit}
 .recuerdos {max-width:740px;margin:35px auto 0}
 .recuerdos li {padding-block:16px}
 .recuerdos button {padding:7px 7px 15px;transform:rotate(-2deg);transition:transform .25s ease}
@@ -201,8 +201,8 @@ main,.atmosfera {background:#f2e6df}
 .tramo label:first-child {margin-top:0}
 .tramo .count strong {color:var(--vino);font-size:clamp(34px,6vw,74px)}
 .tramo .count small {text-transform:uppercase;letter-spacing:.1em}
-.pagina-4::after,.pagina-10::after {content:"";display:block;width:clamp(184px,26vw,284px);aspect-ratio:1;margin:16px auto 0;background:url('/fotos/ramo%20de%20flores.png') center/contain no-repeat}
-.pagina-10 .final-firma {font:clamp(54px,9vw,86px)/1.2 var(--pluma)}
+.pagina-4::after,.tramo footer::after {content:"";display:block;width:clamp(184px,26vw,284px);aspect-ratio:1;margin:16px auto 0;background:url('/fotos/ramo%20de%20flores.png') center/contain no-repeat}
+.tramo footer .final-firma {font:clamp(54px,9vw,86px)/1.2 var(--pluma)}
 .foto-ampliada {border-radius:6px;color:var(--vino)}
 .controles-fotos {display:flex;align-items:center;justify-content:center;gap:6px;min-width:min(250px,74vw);margin-bottom:10px}
 .controles-fotos button {min-width:44px;padding-inline:10px}
@@ -323,7 +323,8 @@ main,.atmosfera {background:#f2e6df}
   display:grid;
   justify-items:center;
   gap:14px;
-  margin-top:32px;
+  width:min(100%,520px);
+  margin:0 auto;
   padding:24px 12px;
   text-align:center;
   border:1px solid #701f3638;
@@ -338,3 +339,8 @@ main,.atmosfera {background:#f2e6df}
 .tramo .album-fiesta .links a {padding:12px 16px}
 .tramo .album-fiesta .links a:last-child {background:transparent;color:var(--vino);border:1px solid currentColor}
 .tramo .album-fiesta small {font:14px/1.5 system-ui;max-width:40ch}
+
+.tramo .hashtag-fiesta {width:90%;border-top:1px solid #701f3638;padding-top:16px}
+.tramo .hashtag-fiesta p {font-size:19px;margin:auto}
+.tramo .hashtag-fiesta strong {display:block;font:600 clamp(26px,6vw,36px)/1.4 var(--editorial);user-select:all}
+.tramo .hashtag-fiesta button {background:none;border:0;color:inherit;font:600 14px system-ui;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer}

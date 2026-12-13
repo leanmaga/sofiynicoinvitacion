@@ -9,7 +9,27 @@ import './book-intro.css';
 import './boda.css';
 
 
-const titulos=['Nos casamos','Nuestra historia','Cuenta regresiva','Civil y fiesta','Un regalo','Nuestra playlist','Cómo llegar','Cómo nos vestimos','Para tener en cuenta','¿Nos acompañás?','Con todo nuestro amor'];
+const titulos=['Nos casamos','Nuestra historia','Cuenta regresiva','Civil y fiesta','Un regalo','Nuestra playlist','Cómo llegar','Cómo nos vestimos','Para tener en cuenta','La fiesta en tus fotos','¿Nos acompañás?','Con todo nuestro amor'];
+
+// Mantenemos los enlaces originales a asistencia y despedida.
+const anclas = {fotos: 'fotos', asistencia: 9, despedida: 10};
+
+function Hashtag() {
+  const etiqueta = '#SofiNicoBoda';
+  const [estado, setEstado] = useState('Copiar hashtag');
+  return <div className="hashtag-fiesta">
+    <p>Si compartís fotos en Instagram, usá</p>
+    <strong>{etiqueta}</strong>
+    <button type="button" aria-live="polite" onClick={async () => {
+      try {
+        await navigator.clipboard.writeText(etiqueta);
+        setEstado('¡Hashtag copiado!');
+      } catch {
+        setEstado('Seleccioná el hashtag para copiarlo');
+      }
+    }}>{estado}</button>
+  </div>;
+}
 
 function Navegacion() {
   return <nav className="accesos-boda" aria-label="Accesos de la invitación">
@@ -106,7 +126,7 @@ export default function Home(){
    const root = tarjeta.current;
    const preferencia = matchMedia('(prefers-reduced-motion: reduce)');
    const animaciones = new Set();
-   const detener = inView(root.querySelectorAll('.tramo > h2, .recuerdos li, .fechas-eventos section, .count, .nota-invitados, .final-firma'), elemento => {
+   const detener = inView(root.querySelectorAll('.tramo > h2, .recuerdos li, .fechas-eventos section, .count, .nota-invitados, .album-fiesta, .final-firma'), elemento => {
      if (preferencia.matches) return;
      const titulo = elemento.matches('h2');
      const entrada = animate(elemento, {
@@ -140,9 +160,8 @@ export default function Home(){
  <div key="e"><p>¿Qué canción te haría salir a la pista? Ayudanos a escribir la banda sonora de esa noche.</p><Formulario tipo="musica"/></div>,
  <div key="f"><p className="nombre-salon">{boda.salon}</p><div className="links"><a href={boda.googleMaps} target="_blank" rel="noreferrer">Google Maps ↗</a><a href={boda.waze} target="_blank" rel="noreferrer">Waze ↗</a></div></div>,
  <div key="vestimenta" className="vestimenta"><span className="lazo" aria-hidden="true">◇</span><strong>Elegante sport</strong><p>Un toque de fiesta, algo que te haga sentir vos y zapatos con los que bailarías hasta la última canción.</p><EjemplosVestimenta/></div>,
- <div key="notas" className="nota-invitados"><p><strong>{boda.puntualidad}</strong></p><p>Si hay algo que debamos saber para que disfrutes la cena, contánoslo antes de la fiesta.</p><Consejos/>
-  <div className="album-fiesta">
-    <strong>La fiesta en tus fotos</strong>
+ <div key="notas" className="nota-invitados"><p><strong>{boda.puntualidad}</strong></p><p>Si hay algo que debamos saber para que disfrutes la cena, contánoslo antes de la fiesta.</p><Consejos/></div>,
+ <div key="fotos" className="album-fiesta">
     <p>Nos encantaría ver la noche a través de tus ojos.</p>
     <img src="/fotos/qr-fiesta.png" width="135" height="135" alt="Escaneá para subir fotos y videos de la fiesta"/>
     <div className="links">
@@ -150,15 +169,16 @@ export default function Home(){
       <a href="/album-fiesta" target="_blank" rel="noreferrer">Ver álbum</a>
     </div>
     <small>Para subir fotos y videos necesitás una cuenta de Google. Cualquiera con el enlace al álbum podrá verlos.</small>
-  </div></div>,
- <div key="g"><p>Queremos guardarte un lugar en nuestra mesa.</p><Formulario tipo="asistencia"/></div>,
- <footer key="h"><p>Gracias por ser parte de nuestra historia.<br/>Nos vemos en el próximo capítulo.</p><strong className="final-firma">Sofi y Nico</strong>{variante === 'chibi' && <p className="credito-modelo"><a href="https://sketchfab.com/3d-models/pareja-de-novios-chibi-a61973cd37844bc691739fa2574edc59">Pareja de novios chibi</a> de <a href="https://sketchfab.com/cesar.ruizdiaz">cesar.ruizdiaz</a> en Sketchfab</p>}</footer>
+    <Hashtag/>
+  </div>,
+ <div key="asistencia"><p>Queremos guardarte un lugar en nuestra mesa.</p><Formulario tipo="asistencia"/></div>,
+ <footer key="despedida"><p>Gracias por ser parte de nuestra historia.<br/>Nos vemos en el próximo capítulo.</p><strong className="final-firma">Sofi y Nico</strong>{variante === 'chibi' && <p className="credito-modelo"><a href="https://sketchfab.com/3d-models/pareja-de-novios-chibi-a61973cd37844bc691739fa2574edc59">Pareja de novios chibi</a> de <a href="https://sketchfab.com/cesar.ruizdiaz">cesar.ruizdiaz</a> en Sketchfab</p>}</footer>
  ];
  return <main className="invitacion-scroll">
    <Bienvenida video={video} entrar={()=>setFase('portada')}/>
    {fase!=='abierta' && <div className={'entrada '+fase} inert={fase==='carga'}><Portada cover={cover} video={video} abriendo={fase==='abriendo'} abrir={()=>setFase(matchMedia('(prefers-reduced-motion: reduce)').matches?'abierta':'abriendo')}/></div>}
    {(fase==='abriendo'||fase==='abierta') && <div ref={tarjeta} className={'tarjeta '+fase} inert={fase!=='abierta'}>
-     <div className="papel-continuo">{secciones.map((contenido,i)=><section data-seccion={i} tabIndex={-1} key={titulos[i]} id={'seccion-'+i} className={'tramo pagina-'+i}>
+     <div className="papel-continuo">{secciones.map((contenido,i)=><section data-seccion={i} tabIndex={-1} key={titulos[i]} id={'seccion-'+(anclas[contenido.key] ?? i)} className={'tramo pagina-'+i}>
        {i!==0 && <h2>{titulos[i]}</h2>}{contenido}
      </section>)}</div>
      {fase==='abierta' && <Navegacion/>}
