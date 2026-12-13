@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {boda} from './datos';
 import Vals from './vals';
+import Bienvenida, {fotosHistoria} from './bienvenida';
 import {animate, inView} from 'motion';
 import './book-intro.css';
 import './boda.css';
@@ -16,16 +17,9 @@ function Navegacion() {
     <a href="#seccion-9">Confirmar asistencia</a>
   </nav>;
 }
-function Musica(){
- const audio=useRef(null);
- const [suena,setSuena]=useState(false);
- const [error,setError]=useState(false);
- return <><audio ref={audio} src="/casamiento.mp3" loop preload="none" onPlay={()=>setSuena(true)} onPause={()=>setSuena(false)}/>
- <button className="musica" aria-pressed={suena} onClick={()=>{setError(false);if(suena)audio.current.pause();else audio.current.play().catch(()=>setError(true))}}>{suena?'Pausar música':'♪ Música'}</button>{error && <span role="status">Música no disponible</span>}</>;
-}
-function Portada({cover,abriendo,abrir}){
+function Portada({cover,video,abriendo,abrir}){
  return <div className="book-perspective"><button type="button" ref={cover} className={'enchanted-book album '+(abriendo?'abriendo':'')} onClick={abrir} aria-label="Abrir el libro de Sofi y Nico">
-   <span className="book-paper"/><span className="book-cover"><video className="film-portada" autoPlay muted loop playsInline poster="/fotos/galeria1.jpg" aria-hidden="true" src="/fotos/video1.mp4"/><span className="book-border">
+   <span className="book-paper"/><span className="book-cover"><video ref={video} className="film-portada" preload="auto" muted loop playsInline poster="/fotos/galeria1.jpg" aria-hidden="true"/><span className="book-border">
    <span className="fecha-tapa">{boda.fechaCorta}</span><span className="anillos" aria-hidden="true"></span>
    <span className="firma">Sofi &amp; Nico</span><span className="leyenda">Nuestro casamiento</span>
    <span className="abrir">Abrir la invitación →</span></span></span></button></div>
@@ -38,7 +32,6 @@ function Portada({cover,abriendo,abrir}){
     <a href="#seccion-1">Nuestra historia ↓</a>
   </div>;
 }
-const fotosHistoria=['galeria1.jpg','galeria2.jpg','galeria3.jpg','galeria4.jpg','galeria5.JPG','galeria6.jpg','galeria7.jpg'];
 function Historia(){
  const dialogo=useRef(null);
  const [foto,setFoto]=useState(0);
@@ -87,7 +80,8 @@ function Formulario({tipo}){const [estado,set]=useState('');async function envia
 export default function Home(){
  const [variante,setVariante]=useState('vals');
  useEffect(()=>{setVariante(new URLSearchParams(window.location.search).get('pareja') === 'chibi' ? 'chibi' : 'vals')},[]);
- const [fase,setFase]=useState('portada');
+ const [fase,setFase]=useState('carga');
+ const video=useRef(null);
  const [copiado,setCopiado]=useState('');
  const cover=useRef(null), tarjeta=useRef(null), heading=useRef(null);
  useEffect(()=>{
@@ -146,12 +140,13 @@ export default function Home(){
  <footer key="h"><span className="final-firma" aria-hidden="true">S <i>&</i> N</span><p>Gracias por ser parte de nuestra historia.<br/>Nos vemos en el próximo capítulo.</p><strong>Sofi & Nico</strong>{variante === 'chibi' && <p className="credito-modelo"><a href="https://sketchfab.com/3d-models/pareja-de-novios-chibi-a61973cd37844bc691739fa2574edc59">Pareja de novios chibi</a> de <a href="https://sketchfab.com/cesar.ruizdiaz">cesar.ruizdiaz</a> en Sketchfab</p>}</footer>
  ];
  return <main className="invitacion-scroll">
-   {fase!=='abierta' && <div className={'entrada '+fase}><Portada cover={cover} abrir={()=>setFase(matchMedia('(prefers-reduced-motion: reduce)').matches?'abierta':'abriendo')}/></div>}
-   {fase!=='portada' && <div ref={tarjeta} className={'tarjeta '+fase} inert={fase!=='abierta'}>
+   <Bienvenida video={video} entrar={()=>setFase('portada')}/>
+   {fase!=='abierta' && <div className={'entrada '+fase} inert={fase==='carga'}><Portada cover={cover} video={video} abriendo={fase==='abriendo'} abrir={()=>setFase(matchMedia('(prefers-reduced-motion: reduce)').matches?'abierta':'abriendo')}/></div>}
+   {(fase==='abriendo'||fase==='abierta') && <div ref={tarjeta} className={'tarjeta '+fase} inert={fase!=='abierta'}>
      <div className="papel-continuo">{secciones.map((contenido,i)=><section data-seccion={i} tabIndex={-1} key={titulos[i]} id={'seccion-'+i} className={'tramo pagina-'+i}>
        {i!==0 && <h2>{titulos[i]}</h2>}{contenido}
      </section>)}</div>
-     {fase==='abierta' && <><Navegacion/><div className="audio-tarjeta"><Musica/></div><Vals tarjeta={tarjeta} variante={variante}/></>}
+     {fase==='abierta' && <><Navegacion/><Vals tarjeta={tarjeta} variante={variante}/></>}
    </div>}
  </main>;
 }

@@ -1,13 +1,28 @@
-.bienvenida{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:24px;background:radial-gradient(ellipse at top,#66554a,#292327 70%);color:#fff;z-index:1000}
-.bienvenida::backdrop{background:#292327}
-.bienvenida-interior{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;max-width:440px;margin:auto}
-.bienvenida-leyenda{font-size:11px;letter-spacing:.28em;color:#dbcbb5}
-.iniciales-carga{position:relative;font-family:'Passions Conflict',cursive;font-size:clamp(100px,30vw,180px);line-height:1.3;color:#ffffff25}
-.iniciales-carga span+span{position:absolute;inset:0;color:white;transition:clip-path .6s ease}
-.bienvenida h1{font-size:30px;font-weight:400;margin:0}.bienvenida p{margin:0}.bienvenida progress{width:160px;height:3px;accent-color:#fff}
-.bienvenida-opciones{display:grid;gap:14px;width:100%;margin-top:12px}
-.bienvenida button,.musica-panel button{border:1px solid #d8c4a6;border-radius:30px;padding:14px 22px;background:#e9dcc6;color:#392e29;cursor:pointer;font:inherit;transition:transform .2s,background .2s}
-.bienvenida-opciones button+button{background:transparent;color:#fff}.bienvenida button:active,.musica-panel button:active{transform:scale(.96)}
-.musica-control{position:relative;order:-1}.musica-control summary{cursor:pointer;list-style:none;font-size:23px;padding:8px;min-width:40px;text-align:center}.musica-control summary::-webkit-details-marker{display:none}
-.musica-panel{position:absolute;right:0;top:100%;width:230px;padding:18px;background:#faf2e7;color:#392e29;border:1px solid #cbb58f;border-radius:14px;box-shadow:0 12px 30px #0003;z-index:100;display:grid;gap:16px}.musica-panel label{display:grid;gap:8px}.musica-panel input{width:100%;accent-color:#937449}.musica-panel span{font-size:13px}.musica-panel span:empty{display:none}
-@media(prefers-reduced-motion:reduce){.iniciales-carga span+span,.bienvenida button{transition:none}}
+.bienvenida {
+  position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:auto;
+  background:radial-gradient(ellipse at center,#fffdf8,#f5eae0);
+  color:var(--vino);text-align:center;padding:24px;
+}
+.bienvenida-interior {width:min(100%,310px);position:relative}
+.iniciales-carga {
+  position:relative;font:clamp(88px,min(32vw,22svh),168px)/1.25 var(--pluma);
+  color:#e0c7c6;white-space:nowrap;
+}
+.iniciales-carga span+span {position:absolute;inset:0;color:var(--vino);transition:clip-path .4s ease-out}
+.porcentaje {font:500 22px var(--editorial);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.bienvenida-opciones,.musica-panel {display:grid;gap:12px}
+.bienvenida button,.musica-panel button {
+  background:var(--vino);border:1px solid var(--vino);color:var(--papel);border-radius:32px;
+  padding:14px 22px;min-height:46px;font:500 15px var(--interfaz);
+}
+.bienvenida-opciones button+button {background:transparent;color:var(--vino)}
+.audio-tarjeta summary {list-style:none;cursor:pointer}
+.audio-tarjeta summary::-webkit-details-marker {display:none}
+.audio-tarjeta .musica-panel {
+  position:absolute;top:calc(100% + 8px);right:0;width:min(260px,90vw);
+  border-radius:18px;padding:18px;background:var(--papel);color:var(--vino);
+  box-shadow:0 8px 30px #35122230;border:1px solid var(--linea);font:14px var(--interfaz);
+}
+.musica-panel label {display:grid;gap:4px;text-align:left;margin:0}
+.musica-panel input {width:100%;padding:0;height:34px;accent-color:var(--vino);cursor:pointer}
+@media(prefers-reduced-motion:reduce){.iniciales-carga span+span{transition:none}}

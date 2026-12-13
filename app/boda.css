@@ -3,7 +3,7 @@ main,.atmosfera {background:#f2e6df}
 .paisaje {background:radial-gradient(ellipse at 18% 20%,#f9f0e6,transparent 55%),linear-gradient(125deg,#e9d6c6,#efe1dd 55%,#cda9ac)}
 .album {display:block;width:100%;cursor:pointer;border:0;padding:0;background:transparent;color:#fff5dc}
 .album .book-cover {background:linear-gradient(95deg,#603f49,#8e616b 8%,#805560 58%,#69444e);border-color:#bda383;border-left-color:#62414c;transition:transform .65s ease;z-index:1}
-.album.abriendo .book-cover {transform:rotateY(-157deg)}
+
 .album .book-border {color:#ffefd8;border-color:#ddc29e;outline-color:#701f36}
 .firma {font:clamp(54px,9vw,78px)/1 var(--pluma);white-space:nowrap}
 .fecha-tapa,.leyenda,.abrir {font:500 12px/1.5 var(--editorial);text-transform:uppercase;letter-spacing:.19em}
