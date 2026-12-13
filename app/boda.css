@@ -287,3 +287,31 @@ main,.atmosfera {background:#f2e6df}
 .tramo .final-firma {display:block}
 .tramo .recuerdos button {background:var(--papel);box-shadow:0 10px 30px #27061159}
 .tramo .recuerdos img {filter:contrast(1.04)}
+
+.album .alianza {
+  display:block;
+  position:relative;
+  width:min(24vw,13svh,124px);
+  aspect-ratio:1;
+  flex:none;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 4px #26100799);
+}
+.alianza canvas {width:100%;height:100%;display:block}
+.destello-alianza {
+  position:absolute;top:10%;left:59%;
+  color:#fffde9;font:clamp(12px,2.2svh,22px)/1 Georgia,serif;
+  text-shadow:0 0 6px #ffe397,0 0 13px #ffd686;
+  transform:translate(-50%,-50%);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .destello-alianza {animation:reflejo-alianza 3.7s ease-in-out infinite}
+  @keyframes reflejo-alianza {
+    0%,28%,55%,100% {opacity:0;scale:.35}
+    40% {opacity:1;scale:1}
+  }
+}
+@media(max-height:540px) {
+  .album .book-border {gap:4px}
+  .album .alianza {width:10svh}
+}

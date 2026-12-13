@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {boda} from './datos';
 import Vals from './vals';
+import Alianza from './alianza';
 import Bienvenida, {fotosHistoria} from './bienvenida';
 import {animate, inView} from 'motion';
 import './book-intro.css';
@@ -20,7 +21,7 @@ function Navegacion() {
 function Portada({cover,video,abriendo,abrir}){
  return <div className="book-perspective"><button type="button" ref={cover} className={'enchanted-book album '+(abriendo?'abriendo':'')} onClick={abrir} aria-label="Abrir el libro de Sofi y Nico">
    <span className="book-paper"/><span className="book-cover"><video ref={video} className="film-portada" preload="auto" muted loop playsInline poster="/fotos/galeria1.jpg" aria-hidden="true"/><span className="book-border">
-   <span className="fecha-tapa">{boda.fechaCorta}</span><span className="anillos" aria-hidden="true"></span>
+   <span className="fecha-tapa">{boda.fechaCorta}</span><Alianza visible={!abriendo}/>
    <span className="firma">Sofi <span className="ampersand">&amp;</span> Nico</span><span className="leyenda">Nuestro casamiento</span>
    <span className="abrir">Abrir la invitación →</span></span></span></button></div>
 }function HeroBoda({heading}) {
