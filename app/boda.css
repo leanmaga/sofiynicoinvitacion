@@ -215,7 +215,8 @@ main,.atmosfera {background:#f2e6df}
   .hero-invitacion::after {bottom:4%;width:40vw}
   .album .abrir {padding:10px;font-size:10px}
   .tramo .fechas-eventos section {padding:24px 12px 12px;border-radius:8px}
-  .tarjeta:focus-within:has(input:focus,select:focus) :is(.accesos-boda,.pareja-vals) {visibility:hidden}
+  .tarjeta:has(input:focus,select:focus) .accesos-boda,
+  .tarjeta:has(input:focus,select:focus) + .pareja-vals {visibility:hidden}
 }
 @media(max-height:520px){
   .album .abrir {padding:6px 9px;margin:0}
@@ -285,6 +286,8 @@ main,.atmosfera {background:#f2e6df}
   filter:contrast(1.08) drop-shadow(0 5px 6px #60223219);
 }
 .tramo .final-firma {display:block}
+.alias-ejemplo {display:block;color:var(--vino);font-size:1.35em;letter-spacing:.03em}
+.alias-ejemplo + small {display:block;margin-top:6px;color:var(--vino);font:500 14px var(--interfaz)}
 .tramo .recuerdos button {background:var(--papel);box-shadow:0 10px 30px #27061159}
 .tramo .recuerdos img {filter:contrast(1.04)}
 

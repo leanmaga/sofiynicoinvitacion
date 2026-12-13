@@ -29,7 +29,7 @@ function figuraProvisional() {
   return grupo;
 }
 
-function ParejaLocal({vals}) {
+function ParejaLocal({vals, tarjeta}) {
   const panel = useRef(null);
   useEffect(() => {
     const nodo = panel.current;
@@ -54,17 +54,27 @@ function ParejaLocal({vals}) {
     }
     const reposo = matchMedia('(prefers-reduced-motion: reduce)');
     function dibujar(t = 0) {
-      if (bailarines) bailarines.animar(reposo.matches ? 0 : t/1000);
+      if (bailarines) bailarines.animar(t/1000);
       baile.rotation.y = reposo.matches || vals ? .2 : t*.00055;
       baile.rotation.z = reposo.matches ? 0 : .035*Math.sin(t*.002);
       renderer.render(escena,camara);
     }
-    function movimiento() { renderer.setAnimationLoop(reposo.matches || document.hidden ? null : dibujar); dibujar(); }
+    const contenedor = tarjeta.current;
+    function pasoManual() {
+      if (reposo.matches && !document.hidden) dibujar(contenedor.scrollTop * 2);
+    }
+    function movimiento() {
+      renderer.setAnimationLoop(reposo.matches || document.hidden ? null : dibujar);
+      if (reposo.matches) pasoManual();
+      else dibujar();
+    }
+    contenedor.addEventListener('scroll', pasoManual, {passive:true});
     const tamano = new ResizeObserver(() => {
       renderer.setSize(nodo.clientWidth,nodo.clientHeight);
       camara.aspect=nodo.clientWidth/nodo.clientHeight;
       camara.updateProjectionMatrix();
-      dibujar();
+      if (reposo.matches) pasoManual();
+      else dibujar();
     });
     tamano.observe(nodo);
     if (!vals && boda.modeloPareja) new OBJLoader().load(boda.modeloPareja, objeto => {
@@ -85,6 +95,7 @@ function ParejaLocal({vals}) {
     document.addEventListener('visibilitychange',movimiento);
     return () => {
       activo=false;
+      contenedor.removeEventListener('scroll', pasoManual);
       reposo.removeEventListener('change',movimiento);
       document.removeEventListener('visibilitychange',movimiento);
       tamano.disconnect();
@@ -93,7 +104,7 @@ function ParejaLocal({vals}) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  },[vals]);
+  },[vals, tarjeta]);
   return <div ref={panel} className="figura-local"/>;
 }
 
@@ -104,7 +115,10 @@ export default function Vals({tarjeta, variante}) {
     const reposo = matchMedia('(prefers-reduced-motion: reduce)');
     const contenedor = tarjeta.current;
     const papel = contenedor.querySelector('.papel-continuo');
-    const paradas = [...papel.querySelectorAll('[data-seccion]:not(:has(.recuerdos)), .recuerdos li')];
+    const paradas = Array.from(papel.children).flatMap(seccion => {
+      const fotos = seccion.querySelectorAll('.recuerdos li');
+      return fotos.length ? Array.from(fotos) : [seccion];
+    });
     let centros = [];
     let ancho = 0, alto = 0;
     function ubicar() {
@@ -115,7 +129,7 @@ export default function Vals({tarjeta, variante}) {
       const distancia = centros[tramo] - centros[anterior];
       const avance = distancia ? THREE.MathUtils.clamp((centro - centros[anterior]) / distancia, 0, 1) : 0;
       const fase = anterior + avance;
-      const lado = reposo.matches ? 0 : (1 - Math.cos(Math.PI * fase)) / 2;
+      const lado = (1 - Math.cos(Math.PI * fase)) / 2;
       const cruce = Math.sin(Math.PI * fase) ** 2;
       const angosto = contenedor.clientWidth < 1050;
       const base = angosto ? .082 : .58;
@@ -123,10 +137,13 @@ export default function Vals({tarjeta, variante}) {
       nodo.style.transform = `translate3d(${ancho * lado}px,${alto * altura}px,0)`;
     }
     function medir() {
-      const origen = contenedor.getBoundingClientRect().top - contenedor.scrollTop;
+      // Las entradas de Motion transforman las fotos sin alterar su posición de diseño.
       centros = paradas.map(el => {
-        const rect = el.getBoundingClientRect();
-        return rect.top - origen + rect.height / 2;
+        let y = el.offsetHeight / 2;
+        for (let padre = el; padre && padre !== contenedor; padre = padre.offsetParent) {
+          y += padre.offsetTop;
+        }
+        return y;
       });
       ancho = Math.max(0, contenedor.clientWidth - nodo.offsetWidth);
       alto = Math.max(0, contenedor.clientHeight - nodo.offsetHeight);
@@ -145,6 +162,6 @@ export default function Vals({tarjeta, variante}) {
   },[tarjeta]);
   return <div ref={panel} className="pareja-vals" aria-hidden="true">
     {variante === 'chibi' ? <iframe title="Pareja de novios chibi" tabIndex={-1} allow="autoplay; fullscreen"
-      src="https://sketchfab.com/models/a61973cd37844bc691739fa2574edc59/embed?autostart=1&transparent=1&ui_controls=0&ui_infos=0&ui_hint=0&ui_stop=0" /> : <ParejaLocal vals={variante === 'vals'}/>}
+      src="https://sketchfab.com/models/a61973cd37844bc691739fa2574edc59/embed?autostart=1&transparent=1&ui_controls=0&ui_infos=0&ui_hint=0&ui_stop=0" /> : <ParejaLocal vals={variante === 'vals'} tarjeta={tarjeta}/>}
   </div>;
 }

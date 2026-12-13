@@ -129,9 +129,13 @@ export default function Home(){
    <section><h2>Civil</h2><time dateTime="2027-02-16T10:30:00-03:00">{boda.civilFecha}</time><p>{boda.civilHorario}<br/>{boda.civilLugar}</p></section>
    <section><h2>Fiesta</h2><time dateTime={boda.fecha}>{boda.fechaLarga}</time><p>{boda.fiestaHorario}<br/>{boda.salon}</p></section>
  </div>,
- <div key="d"><p>El mejor regalo es compartir la mesa con vos.</p>{boda.alias && <>
+ <div key="d"><p>El mejor regalo es compartir la mesa con vos.</p>{boda.alias ? <>
    <p>Si querés sumar un mimo para nuestra luna de miel, te dejamos el alias.</p><strong>{boda.alias}</strong>
    <button className="action" onClick={async()=>{try{await navigator.clipboard.writeText(boda.alias);setCopiado('Alias copiado')}catch{setCopiado('Seleccioná el alias para copiarlo')}}}>Copiar alias</button><span role="status">{copiado}</span>
+ </> : <>
+   <p>Si querés hacer un regalo para nuestra luna de miel, pronto vamos a compartir el alias para transferencias.</p>
+   <strong className="alias-ejemplo">sofi.y.nico</strong>
+   <small>Alias de ejemplo · No transferir</small>
  </>}</div>,
  <div key="e"><p>¿Qué canción te haría salir a la pista? Ayudanos a escribir la banda sonora de esa noche.</p><Formulario tipo="musica"/></div>,
  <div key="f"><p className="nombre-salon">{boda.salon}</p><div className="links"><a href={boda.googleMaps} target="_blank" rel="noreferrer">Google Maps ↗</a><a href={boda.waze} target="_blank" rel="noreferrer">Waze ↗</a></div></div>,
@@ -147,7 +151,8 @@ export default function Home(){
      <div className="papel-continuo">{secciones.map((contenido,i)=><section data-seccion={i} tabIndex={-1} key={titulos[i]} id={'seccion-'+i} className={'tramo pagina-'+i}>
        {i!==0 && <h2>{titulos[i]}</h2>}{contenido}
      </section>)}</div>
-     {fase==='abierta' && <><Navegacion/><Vals tarjeta={tarjeta} variante={variante}/></>}
+     {fase==='abierta' && <Navegacion/>}
    </div>}
+   {fase==='abierta' && <Vals tarjeta={tarjeta} variante={variante}/>}
  </main>;
 }
