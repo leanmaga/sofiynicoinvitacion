@@ -140,7 +140,17 @@ export default function Home(){
  <div key="e"><p>¿Qué canción te haría salir a la pista? Ayudanos a escribir la banda sonora de esa noche.</p><Formulario tipo="musica"/></div>,
  <div key="f"><p className="nombre-salon">{boda.salon}</p><div className="links"><a href={boda.googleMaps} target="_blank" rel="noreferrer">Google Maps ↗</a><a href={boda.waze} target="_blank" rel="noreferrer">Waze ↗</a></div></div>,
  <div key="vestimenta" className="vestimenta"><span className="lazo" aria-hidden="true">◇</span><strong>Elegante sport</strong><p>Un toque de fiesta, algo que te haga sentir vos y zapatos con los que bailarías hasta la última canción.</p><EjemplosVestimenta/></div>,
- <div key="notas" className="nota-invitados"><p><strong>{boda.puntualidad}</strong></p><p>Si hay algo que debamos saber para que disfrutes la cena, contánoslo antes de la fiesta.</p><p>Y si sacás una foto de esas que nos hacen reír, guardánosla. Nos va a encantar ver la noche a través de tus ojos.</p><Consejos/></div>,
+ <div key="notas" className="nota-invitados"><p><strong>{boda.puntualidad}</strong></p><p>Si hay algo que debamos saber para que disfrutes la cena, contánoslo antes de la fiesta.</p><Consejos/>
+  <div className="album-fiesta">
+    <strong>La fiesta en tus fotos</strong>
+    <p>Nos encantaría ver la noche a través de tus ojos.</p>
+    <img src="/fotos/qr-fiesta.png" width="135" height="135" alt="Escaneá para subir fotos y videos de la fiesta"/>
+    <div className="links">
+      <a href="/fotos-fiesta" target="_blank" rel="noreferrer">Subir fotos</a>
+      <a href="/album-fiesta" target="_blank" rel="noreferrer">Ver álbum</a>
+    </div>
+    <small>Para subir fotos y videos necesitás una cuenta de Google. Cualquiera con el enlace al álbum podrá verlos.</small>
+  </div></div>,
  <div key="g"><p>Queremos guardarte un lugar en nuestra mesa.</p><Formulario tipo="asistencia"/></div>,
  <footer key="h"><p>Gracias por ser parte de nuestra historia.<br/>Nos vemos en el próximo capítulo.</p><strong className="final-firma">Sofi y Nico</strong>{variante === 'chibi' && <p className="credito-modelo"><a href="https://sketchfab.com/3d-models/pareja-de-novios-chibi-a61973cd37844bc691739fa2574edc59">Pareja de novios chibi</a> de <a href="https://sketchfab.com/cesar.ruizdiaz">cesar.ruizdiaz</a> en Sketchfab</p>}</footer>
  ];
