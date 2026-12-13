@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {boda} from './datos';
 import Vals from './vals';
+import {animate, inView} from 'motion';
 import './book-intro.css';
 import './boda.css';
 
@@ -107,6 +108,23 @@ export default function Home(){
  useEffect(()=>{
    if(fase!=='abierta') return;
    heading.current?.focus({preventScroll:true});
+   const root = tarjeta.current;
+   const preferencia = matchMedia('(prefers-reduced-motion: reduce)');
+   const animaciones = new Set();
+   const detener = inView(root.querySelectorAll('.tramo > h2, .recuerdos li, .fechas-eventos section, .count, .nota-invitados, .final-firma'), elemento => {
+     if (preferencia.matches) return;
+     const titulo = elemento.matches('h2');
+     const entrada = animate(elemento, {
+       opacity: [0, 1],
+       transform: [titulo ? 'translateY(20px)' : 'translateY(14px) scale(.97)', 'none']
+     }, {duration: titulo ? .75 : .6, ease: [.22, 1, .36, 1]});
+     animaciones.add(entrada);
+     entrada.then(() => animaciones.delete(entrada));
+   }, {root, amount: .12});
+   return () => {
+     detener();
+     animaciones.forEach(entrada => entrada.cancel());
+   };
  },[fase]);
  const secciones=[
  <HeroBoda key="a" heading={heading}/>,
