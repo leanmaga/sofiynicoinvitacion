@@ -26,7 +26,7 @@ export function crearNovios() {
   const marfil='#fff4e6', traje='#253448', rosa='#bb6977';
   function persona(novia) {
     const piel=novia?'#dfac95':'#d5a28a';
-    const pelo=novia?'#3c2b32':'#473e40';
+    const pelo=novia?'#3c2b32':'#352729';
     const lado=novia ? -1 : 1;
     const cuerpo=articulacion(grupo,lado*.28,0,0);
     cuerpo.rotation.y=-lado*1.15;
@@ -43,10 +43,23 @@ export function crearNovios() {
     const labios=novia?'#af6269':'#a46a65';
     ovalo(cabeza,labios,0,-.102,.212,.018,.008,.006);
     trazo(cabeza,labios,[[-.050,-.09,.207],[0,-.102,.215],[.05,-.087,.207]],.006);
-    // El casquete sigue la curvatura de la cabeza y deja la frente despejada.
-    const casco=new THREE.Mesh(new THREE.SphereGeometry(1,32,20,0,Math.PI*2,0,novia?1.16:1.05),materiales.get(pelo));
-    casco.scale.set(.258,alturaCara+.006,.235);
-    casco.rotation.x=-.19;
+    // La inclinación deja la frente libre y cubre la nuca durante el giro.
+    const casco=new THREE.Mesh(new THREE.SphereGeometry(1,32,20,0,Math.PI*2,0,novia?1.16:1.74),materiales.get(pelo));
+    if (novia) {
+      casco.scale.set(.258,alturaCara+.006,.235);
+      casco.rotation.x=-.19;
+    } else {
+      casco.scale.set(.278,.327,.266);
+      casco.rotation.x=-.61;
+      ovalo(cabeza,pelo,0,.026,-.114,.258,.241,.149);
+      for (const lado of [-1,1]) {
+        ovalo(cabeza,pelo,lado*.228,.098,.045,.052,.132,.105).rotation.z=lado*.21;
+      }
+      // Flequillo con raya lateral y mechones superpuestos.
+      ovalo(cabeza,pelo,-.066,.221,.121,.202,.099,.121).rotation.z=.42;
+      ovalo(cabeza,'#422e2b',-.036,.238,.155,.172,.070,.092).rotation.z=.39;
+      ovalo(cabeza,pelo,.166,.183,.099,.086,.129,.107).rotation.z=.54;
+    }
     cabeza.add(casco);
     ovalo(cuerpo,novia?marfil:traje,0,.78,0,.17,.245,.125);
     let falda;
