@@ -221,3 +221,4 @@ main,.atmosfera {background:#f2e6df}
   .tramo .action,.accesos-boda a,.musica {transition:box-shadow .2s,transform .2s}
   .tramo .action:hover,.accesos-boda a:hover,.musica:hover {box-shadow:0 3px 12px #42122133;transform:translateY(-2px)}
 }
+.invitacion-scroll .hero-invitacion h1:focus {outline:none;text-shadow:none}
