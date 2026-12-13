@@ -78,7 +78,7 @@ main,.atmosfera {background:#f2e6df}
 .papel-continuo {max-width:1024px;background:var(--papel);box-shadow:0 0 50px #63473512}
 .hero-invitacion {position:relative;isolation:isolate;min-height:100svh;padding:clamp(70px,11vh,140px) 22px;background:radial-gradient(ellipse at 50% 45%,#fffcf3 20%,#f0e3d6 90%);overflow:hidden}
 .hero-invitacion::before {content:"";position:absolute;z-index:-1;inset:6% 8%;border:1px solid #701f3699;border-radius:48% 48% 4px 4px / 24% 24% 4px 4px;outline:1px solid #701f3645;outline-offset:6px}
-.hero-invitacion::after {content:"";position:absolute;z-index:-1;bottom:-4%;right:-4%;width:clamp(140px,28%,310px);aspect-ratio:1;background:url('/fotos/flores2.png') center/contain no-repeat;opacity:.65}
+.hero-invitacion::after {content:"";position:absolute;z-index:-1;bottom:-4%;right:-4%;width:clamp(150px,27%,340px);aspect-ratio:1;background:url('/fotos/flores2.png') center/contain no-repeat;opacity:.9}
 .hero-invitacion h1 {font-size:clamp(76px,13vw,157px);font-weight:400;color:var(--vino);margin:8px 0}
 .hero-invitacion time {font:500 clamp(17px,2.1vw,24px)/1.4 var(--editorial);letter-spacing:.09em}
 .hero-invitacion > p:not(.leyenda) {margin:20px 0 0;font-style:italic}
@@ -114,7 +114,7 @@ main,.atmosfera {background:#f2e6df}
 .recuerdos button {padding:7px 7px 15px;transform:rotate(-2deg);transition:transform .25s ease}
 .recuerdos li:nth-child(even) button {transform:rotate(2deg)}
 @media(hover:hover){.recuerdos button:hover,.recuerdos li:nth-child(even) button:hover {transform:rotate(0) scale(1.025)}}
-.recuerdos img {aspect-ratio:4/3;object-fit:cover}
+.recuerdos img {max-height:58svh;object-fit:contain}
 .marca-recuerdo {border-color:var(--linea);color:var(--vino)}
 .fechas-eventos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .fechas-eventos section {padding:26px 15px;border:1px solid var(--linea);border-radius:90px 90px 2px 2px;background:#fbf5e9}
@@ -150,7 +150,74 @@ main,.atmosfera {background:#f2e6df}
   
 }
 
-.pareja-vals {position:fixed;top:0;left:0;z-index:4;pointer-events:none;width:clamp(145px,28vw,370px);max-width:45vh;aspect-ratio:1;will-change:transform;filter:drop-shadow(0 6px 5px #60453733)}
+.pareja-vals {position:fixed;top:0;left:0;z-index:4;pointer-events:none;width:clamp(115px,24vw,340px);max-width:32svh;aspect-ratio:1;will-change:transform;filter:drop-shadow(0 6px 5px #60453733)}
 .pareja-vals iframe,.pareja-vals .figura-local {display:block;width:100%;height:100%;border:0;background:transparent}
 .credito-modelo {font:13px/1.5 var(--interfaz)}
 .credito-modelo a {color:inherit;text-decoration:underline}
+
+/* Tapa, guardas florales y navegación */
+.entrada::before,.entrada::after {
+  content:"";position:absolute;width:min(40vw,42svh);aspect-ratio:1;
+  background:url('/fotos/flores2.png') center/contain no-repeat;pointer-events:none;
+}
+.entrada::before {top:-5%;left:-4%;transform:rotate(180deg)}
+.entrada::after {bottom:-5%;right:-4%}
+.entrada.abriendo::before,.entrada.abriendo::after {opacity:0;transition:opacity .35s}
+.album .book-border {border-color:#f6dbba;outline-color:#f6dbba70}
+.album .anillos {position:relative;width:48px;height:30px}
+.album .anillos::before,.album .anillos::after {
+  content:"";position:absolute;top:3px;width:26px;height:26px;border:2px solid #f4d6a2;border-radius:50%;
+}
+.anillos::before {left:3px}
+.anillos::after {right:3px}
+.album .abrir {border:1px solid #fff1ddad;border-radius:32px;padding:12px 16px;background:#511327ab;letter-spacing:.1em}
+.hero-invitacion time {border-block:1px solid #701f365e;padding:10px 16px;color:var(--vino)}
+.hero-invitacion .leyenda {letter-spacing:.32em}
+.hero-invitacion h1 {line-height:1.25}
+.accesos-boda {
+  position:fixed;z-index:7;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:2px;width:max-content;max-width:calc(100% - 16px);
+  padding:4px;background:#fffbf3fa;border:1px solid #701f3640;border-radius:36px;box-shadow:0 4px 20px #37132322;
+}
+.accesos-boda a {
+  display:grid;place-items:center;min-height:44px;padding:0 clamp(8px,2vw,20px);border-radius:30px;
+  font:500 clamp(12px,2.9vw,14px)/1.2 var(--interfaz);color:var(--vino);text-decoration:none;
+}
+.accesos-boda a:last-child,.tramo form .action {background:var(--vino);color:var(--papel)}
+.accesos-boda a:active {opacity:.8}
+.papel-continuo > .tramo:not(.pagina-0) {padding-block:clamp(96px,14svh,155px) max(110px,calc(90px + env(safe-area-inset-bottom)))}
+.tramo:focus {outline:none}
+.tramo .fechas-eventos section {padding:48px 18px 32px;background:var(--papel);box-shadow:inset 0 0 0 6px var(--papel),inset 0 0 0 7px #701f3638}
+.fechas-eventos section h2,.nombre-salon {font:500 clamp(34px,4vw,50px)/1.15 var(--editorial);color:var(--vino)}
+.tramo .fechas-eventos time {color:var(--vino);font-weight:600}
+.tramo form {padding:clamp(18px,4vw,32px);background:var(--papel);color:var(--tinta);border-radius:6px;box-shadow:0 14px 32px #32051433}
+.tramo form .action {width:100%;border-color:var(--vino);margin:10px auto 0}
+.tramo form [role=status]:not(:empty) {display:block;margin-top:12px;line-height:1.5}
+.tramo label:first-child {margin-top:0}
+.tramo .count strong {color:var(--vino);font-size:clamp(34px,6vw,74px)}
+.tramo .count small {text-transform:uppercase;letter-spacing:.1em}
+.pagina-4::after,.pagina-10::after {content:"";display:block;width:clamp(115px,15vw,175px);aspect-ratio:1;margin:16px auto 0;background:url('/fotos/ramo%20de%20flores.png') center/contain no-repeat}
+.pagina-10 .final-firma {font:88px/1 var(--pluma)}
+.foto-ampliada {border-radius:6px;color:var(--vino)}
+.controles-fotos {display:flex;align-items:center;justify-content:center;gap:6px;min-width:min(250px,74vw);margin-bottom:10px}
+.controles-fotos button {min-width:44px;padding-inline:10px}
+.controles-fotos span {font:13px var(--interfaz)}
+.foto-ampliada img {max-height:calc(92dvh - 84px);margin:auto}
+@media(max-width:700px){
+  .hero-invitacion {padding:120px 34px 108px}
+  .hero-invitacion::before {inset:8% 6% 11%}
+  .hero-invitacion h1 {font-size:clamp(62px,18vw,94px)}
+  .hero-invitacion::after {bottom:4%;width:33vw}
+  .album .abrir {padding:10px;font-size:10px}
+  .tramo .fechas-eventos section {padding:24px 12px 12px;border-radius:8px}
+  .tarjeta:focus-within:has(input:focus,select:focus) :is(.accesos-boda,.pareja-vals) {visibility:hidden}
+}
+@media(max-height:520px){
+  .album .abrir {padding:6px 9px;margin:0}
+  .pareja-vals {max-width:24svh}
+}
+@media(prefers-reduced-motion:no-preference){
+  .tarjeta {scroll-behavior:smooth}
+  .tramo .action,.accesos-boda a,.musica {transition:box-shadow .2s,transform .2s}
+  .tramo .action:hover,.accesos-boda a:hover,.musica:hover {box-shadow:0 3px 12px #42122133;transform:translateY(-2px)}
+}

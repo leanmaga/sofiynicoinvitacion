@@ -33,6 +33,9 @@ const fotosHistoria=['galeria1.jpg','galeria2.jpg','galeria3.jpg','galeria4.jpg'
 function Historia(){
  const dialogo=useRef(null);
  const [foto,setFoto]=useState(0);
+ function avanzar(delta) {
+   setFoto(actual => (actual + delta + fotosHistoria.length) % fotosHistoria.length);
+ }
  return <><ol className="recuerdos">{fotosHistoria.map((archivo,i)=><li key={archivo}>
    <span className="marca-recuerdo">{String(i+1).padStart(2,'0')}</span>
    <button aria-label={`Ampliar recuerdo ${i+1}`} onClick={()=>{setFoto(i);dialogo.current.showModal()}}>
@@ -110,10 +113,10 @@ export default function Home(){
  return <main className="invitacion-scroll">
    {fase!=='abierta' && <div className={'entrada '+fase}><Portada cover={cover} abrir={()=>setFase(matchMedia('(prefers-reduced-motion: reduce)').matches?'abierta':'abriendo')}/></div>}
    {fase!=='portada' && <div ref={tarjeta} className={'tarjeta '+fase} inert={fase!=='abierta'}>
-     <div className="papel-continuo">{secciones.map((contenido,i)=><section data-seccion={i} key={titulos[i]} id={'seccion-'+i} className={'tramo pagina-'+i}>
+     <div className="papel-continuo">{secciones.map((contenido,i)=><section data-seccion={i} tabIndex={-1} key={titulos[i]} id={'seccion-'+i} className={'tramo pagina-'+i}>
        {i!==0 && <h2>{titulos[i]}</h2>}{contenido}
      </section>)}</div>
-     {fase==='abierta' && <><div className="audio-tarjeta"><Musica/></div><Vals tarjeta={tarjeta} variante={variante}/></>}
+     {fase==='abierta' && <><Navegacion/><div className="audio-tarjeta"><Musica/></div><Vals tarjeta={tarjeta} variante={variante}/></>}
    </div>}
  </main>;
 }

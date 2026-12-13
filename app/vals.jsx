@@ -116,7 +116,10 @@ export default function Vals({tarjeta, variante}) {
       const avance = distancia ? THREE.MathUtils.clamp((centro - centros[anterior]) / distancia, 0, 1) : 0;
       const fase = anterior + avance;
       const lado = reposo.matches ? 0 : (1 - Math.cos(Math.PI * fase)) / 2;
-      const altura = reposo.matches ? .58 : .58 - .28 * Math.sin(Math.PI * fase) ** 2;
+      const cruce = Math.sin(Math.PI * fase) ** 2;
+      const angosto = contenedor.clientWidth < 1050;
+      const base = angosto ? .15 : .58;
+      const altura = reposo.matches ? base : base - (angosto ? .12 : .32) * cruce;
       nodo.style.transform = `translate3d(${ancho * lado}px,${alto * altura}px,0)`;
     }
     function medir() {
