@@ -35,7 +35,12 @@ main,.atmosfera {background:#f2e6df}
 .album .book-border {position:relative;z-index:1;text-shadow:0 1px 8px #25121e}
 .hero-invitacion {min-height:95svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:42px 22px 15vh;background:radial-gradient(ellipse at 60% 25%,#fffdf7,#f4e7dd 75%,#e9d3cd);color:#563a42}
 .hero-invitacion h1 {margin:12px 0;font:clamp(76px,12vw,138px)/1.15 var(--pluma);color:#67434c}
-.hero-invitacion h1 i {font-size:.65em}
+.invitacion-scroll .ampersand {
+  font:400 .5em/1 Georgia, "Times New Roman", serif;
+  vertical-align:.06em;
+  letter-spacing:normal;
+}
+.tramo footer strong .ampersand {font-size:.92em;vertical-align:baseline}
 .hero-invitacion time {font-variant:small-caps;letter-spacing:.06em}
 .hero-invitacion a {margin-top:24px;color:inherit;text-underline-offset:5px}
 

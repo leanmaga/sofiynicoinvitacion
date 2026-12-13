@@ -116,8 +116,8 @@ export default function Bienvenida({video, entrar}) {
     {!dentro ? <div className="bienvenida">
       <div className="bienvenida-interior">
         <div className="iniciales-carga" aria-label="Sofi y Nico">
-          <span aria-hidden="true">S &amp; N</span>
-          <span aria-hidden="true" style={{clipPath:'inset('+(100-porcentaje)+'% 0 0)'}}>S &amp; N</span>
+          <span aria-hidden="true">S <span className="ampersand">&amp;</span> N</span>
+          <span aria-hidden="true" style={{clipPath:'inset('+(100-porcentaje)+'% 0 0)'}}>S <span className="ampersand">&amp;</span> N</span>
         </div>
         {error ? <div role="alert"><p>No se pudo cargar la invitación.</p><button onClick={()=>{
           setCargados(0);

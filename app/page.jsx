@@ -21,12 +21,12 @@ function Portada({cover,video,abriendo,abrir}){
  return <div className="book-perspective"><button type="button" ref={cover} className={'enchanted-book album '+(abriendo?'abriendo':'')} onClick={abrir} aria-label="Abrir el libro de Sofi y Nico">
    <span className="book-paper"/><span className="book-cover"><video ref={video} className="film-portada" preload="auto" muted loop playsInline poster="/fotos/galeria1.jpg" aria-hidden="true"/><span className="book-border">
    <span className="fecha-tapa">{boda.fechaCorta}</span><span className="anillos" aria-hidden="true"></span>
-   <span className="firma">Sofi &amp; Nico</span><span className="leyenda">Nuestro casamiento</span>
+   <span className="firma">Sofi <span className="ampersand">&amp;</span> Nico</span><span className="leyenda">Nuestro casamiento</span>
    <span className="abrir">Abrir la invitación →</span></span></span></button></div>
 }function HeroBoda({heading}) {
   return <div className="hero-invitacion">
     <p className="leyenda">Nos casamos</p>
-    <h1 ref={heading} tabIndex={-1}>Sofi <i>&amp;</i> Nico</h1>
+    <h1 ref={heading} tabIndex={-1}>Sofi <span className="ampersand">&amp;</span> Nico</h1>
     <time dateTime={boda.fecha}>{boda.fechaLarga}</time>
     <p>Te elijo hoy y por el resto de mi vida.</p>
     <a href="#seccion-1">Nuestra historia ↓</a>
@@ -137,7 +137,7 @@ export default function Home(){
  <div key="vestimenta" className="vestimenta"><span className="lazo" aria-hidden="true">◇</span><strong>Elegante sport</strong><p>Un toque de fiesta, algo que te haga sentir vos y zapatos con los que bailarías hasta la última canción.</p><EjemplosVestimenta/></div>,
  <div key="notas" className="nota-invitados"><p>Si hay algo que debamos saber para que disfrutes la cena, contánoslo antes de la fiesta.</p><p>Y si sacás una foto de esas que nos hacen reír, guardánosla. Nos va a encantar ver la noche a través de tus ojos.</p><Consejos/></div>,
  <div key="g"><p>Queremos guardarte un lugar en nuestra mesa.</p><Formulario tipo="asistencia"/></div>,
- <footer key="h"><span className="final-firma" aria-hidden="true">S <i>&</i> N</span><p>Gracias por ser parte de nuestra historia.<br/>Nos vemos en el próximo capítulo.</p><strong>Sofi & Nico</strong>{variante === 'chibi' && <p className="credito-modelo"><a href="https://sketchfab.com/3d-models/pareja-de-novios-chibi-a61973cd37844bc691739fa2574edc59">Pareja de novios chibi</a> de <a href="https://sketchfab.com/cesar.ruizdiaz">cesar.ruizdiaz</a> en Sketchfab</p>}</footer>
+ <footer key="h"><span className="final-firma" aria-hidden="true">S <span className="ampersand">&amp;</span> N</span><p>Gracias por ser parte de nuestra historia.<br/>Nos vemos en el próximo capítulo.</p><strong>Sofi <span className="ampersand">&amp;</span> Nico</strong>{variante === 'chibi' && <p className="credito-modelo"><a href="https://sketchfab.com/3d-models/pareja-de-novios-chibi-a61973cd37844bc691739fa2574edc59">Pareja de novios chibi</a> de <a href="https://sketchfab.com/cesar.ruizdiaz">cesar.ruizdiaz</a> en Sketchfab</p>}</footer>
  ];
  return <main className="invitacion-scroll">
    <Bienvenida video={video} entrar={()=>setFase('portada')}/>
