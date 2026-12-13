@@ -62,7 +62,7 @@ function Consejos() {
     <button className="action" aria-haspopup="dialog" onClick={()=>dialogo.current.showModal()}>Tips y Notas</button>
     <dialog className="looks tips" ref={dialogo} aria-label="Tips y Notas" onKeyDown={e=>e.stopPropagation()} onTouchStart={e=>e.stopPropagation()} onTouchEnd={e=>e.stopPropagation()}>
       <div className="looks-bar"><h2>Tips y Notas</h2><button onClick={()=>dialogo.current.close()}>Cerrar ×</button></div>
-      <ul><li>¡Por favor ser puntuales!</li><li>Queremos que disfrutes de esta fiesta al máximo, por eso decidimos que sea un evento sólo para adultos.</li><li>{boda.fechaLimiteAsistencia ? `Confirmá tu asistencia hasta el ${boda.fechaLimiteAsistencia}.` : 'Confirmá tu asistencia cuando puedas.'}</li><li>Llevar abrigo para disfrutar de los espacios exteriores.</li><li>Olvidarse de todo, y ¡¡¡a disfrutar!!!</li></ul>
+      <ul><li>{boda.puntualidad}</li><li>Queremos que disfrutes de esta fiesta al máximo, por eso decidimos que sea un evento sólo para adultos.</li><li>{boda.fechaLimiteAsistencia ? `Confirmá tu asistencia hasta el ${boda.fechaLimiteAsistencia}.` : 'Confirmá tu asistencia cuando puedas.'}</li><li>Llevar abrigo para disfrutar de los espacios exteriores.</li><li>Olvidarse de todo, y ¡¡¡a disfrutar!!!</li></ul>
     </dialog>
   </>;
 }
@@ -126,8 +126,8 @@ export default function Home(){
  <Historia key="historia"/>,
  <Countdown key="b"/>,
  <div key="c" className="fechas-eventos">
-   <section><h2>Civil</h2><time dateTime="2027-02-16T11:15:00-03:00">{boda.civilFecha}</time><p>{boda.civilHorario}<br/>{boda.civilLugar}</p></section>
-   <section><h2>Fiesta</h2><time dateTime="2027-02-20">{boda.fechaLarga}</time><p>{boda.salon}<br/>Horario a confirmar</p></section>
+   <section><h2>Civil</h2><time dateTime="2027-02-16T10:30:00-03:00">{boda.civilFecha}</time><p>{boda.civilHorario}<br/>{boda.civilLugar}</p></section>
+   <section><h2>Fiesta</h2><time dateTime={boda.fecha}>{boda.fechaLarga}</time><p>{boda.fiestaHorario}<br/>{boda.salon}</p></section>
  </div>,
  <div key="d"><p>El mejor regalo es compartir la mesa con vos.</p>{boda.alias && <>
    <p>Si querés sumar un mimo para nuestra luna de miel, te dejamos el alias.</p><strong>{boda.alias}</strong>
@@ -136,7 +136,7 @@ export default function Home(){
  <div key="e"><p>¿Qué canción te haría salir a la pista? Ayudanos a escribir la banda sonora de esa noche.</p><Formulario tipo="musica"/></div>,
  <div key="f"><p className="nombre-salon">{boda.salon}</p><div className="links"><a href={boda.googleMaps} target="_blank" rel="noreferrer">Google Maps ↗</a><a href={boda.waze} target="_blank" rel="noreferrer">Waze ↗</a></div></div>,
  <div key="vestimenta" className="vestimenta"><span className="lazo" aria-hidden="true">◇</span><strong>Elegante sport</strong><p>Un toque de fiesta, algo que te haga sentir vos y zapatos con los que bailarías hasta la última canción.</p><EjemplosVestimenta/></div>,
- <div key="notas" className="nota-invitados"><p>Si hay algo que debamos saber para que disfrutes la cena, contánoslo antes de la fiesta.</p><p>Y si sacás una foto de esas que nos hacen reír, guardánosla. Nos va a encantar ver la noche a través de tus ojos.</p><Consejos/></div>,
+ <div key="notas" className="nota-invitados"><p><strong>{boda.puntualidad}</strong></p><p>Si hay algo que debamos saber para que disfrutes la cena, contánoslo antes de la fiesta.</p><p>Y si sacás una foto de esas que nos hacen reír, guardánosla. Nos va a encantar ver la noche a través de tus ojos.</p><Consejos/></div>,
  <div key="g"><p>Queremos guardarte un lugar en nuestra mesa.</p><Formulario tipo="asistencia"/></div>,
  <footer key="h"><span className="final-firma" aria-hidden="true">S <span className="ampersand">&amp;</span> N</span><p>Gracias por ser parte de nuestra historia.<br/>Nos vemos en el próximo capítulo.</p><strong>Sofi <span className="ampersand">&amp;</span> Nico</strong>{variante === 'chibi' && <p className="credito-modelo"><a href="https://sketchfab.com/3d-models/pareja-de-novios-chibi-a61973cd37844bc691739fa2574edc59">Pareja de novios chibi</a> de <a href="https://sketchfab.com/cesar.ruizdiaz">cesar.ruizdiaz</a> en Sketchfab</p>}</footer>
  ];
