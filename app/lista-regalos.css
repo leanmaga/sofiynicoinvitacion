@@ -3,17 +3,22 @@
 .lista-regalos::backdrop {background:#240811aa}
 .cabecera-regalos {position:sticky;top:0;padding:16px var(--margen);background:var(--papel);border-bottom:1px solid #701f3630;font:15px/1.45 var(--interfaz);z-index:1}
 .cabecera-regalos h2 {font:600 clamp(27px,6vw,36px)/1.1 var(--editorial);color:var(--vino);margin:0}
-.cabecera-regalos>div:first-child,.lista-regalos li,.confirmar-regalo {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cabecera-regalos>div:first-child,.lista-regalos li {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .cabecera-regalos>div:first-child {margin-bottom:8px}
 .lista-regalos ul {margin:0;padding:0 var(--margen) 12px;list-style:none}
-.lista-regalos li {padding:13px 0;font:600 22px/1.15 var(--editorial)}
-.lista-regalos li+li {border-top:1px solid #701f3624}
-.lista-regalos li>div:first-child {flex:1;min-width:130px;overflow-wrap:anywhere}
-.lista-regalos button,.lista-regalos a,.lista-regalos small {font:600 14px var(--interfaz);color:var(--vino)}
-.lista-regalos button {min-height:44px;border-radius:30px;padding:0 12px}
-.lista-regalos li button:last-child {background:var(--vino);color:var(--papel);padding-inline:18px}
+.lista-regalos li+li {border-top:1px solid #701f361a}
+.lista-regalos button,.lista-regalos a {font:500 14px var(--interfaz);color:var(--vino);min-height:44px}
 .lista-regalos button:disabled {opacity:.6;cursor:wait}
-.lista-regalos s {color:#76605c}
-.lista-regalos a {display:block;text-decoration:underline;padding:8px 0}
-.confirmar-regalo {flex-basis:100%;justify-content:flex-end}
+.lista-regalos a {display:flex;align-items:center;text-decoration:underline}
+.tramo .lista-regalos li label {display:flex;align-items:center;gap:14px;flex:1;min-width:145px;min-height:50px;margin:0;padding:7px 0;cursor:pointer;font:500 clamp(20px,4vw,23px)/1.2 var(--editorial)}
+.tramo .lista-regalos input[type=checkbox] {
+  appearance:none;display:grid;place-content:center;flex:none;margin:0;padding:0;
+  width:17px;height:17px;min-height:0;border:1px solid var(--vino);border-radius:4px;
+  background:transparent;cursor:pointer;opacity:1;
+}
+.lista-regalos input::after {content:"";width:5px;height:10px;border:solid white;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .18s ease}
+.tramo .lista-regalos input[type=checkbox]:checked {background:#878583;border-color:#878583}
+.lista-regalos input:checked::after {transform:translateY(-1px) rotate(45deg) scale(1)}
+.lista-regalos input:checked+span {color:#737170;text-decoration:line-through;text-decoration-thickness:1px}
+.tramo .lista-regalos li label:has(:disabled),.tramo .lista-regalos input[type=checkbox]:disabled {cursor:default}
 @media(max-height:480px){.cabecera-regalos {position:static}}

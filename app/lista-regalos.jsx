@@ -7,8 +7,7 @@ export default function ListaRegalos() {
   const dialogo = useRef(null);
   const [abierto, abrir] = useState(false);
   const [ocupados, actualizar] = useState(null);
-  const [elegido, elegir] = useState(null);
-  const [guardando, guardar] = useState(false);
+  const [guardando, guardar] = useState(null);
   const [aviso, avisar] = useState('');
   const [error, fallar] = useState(false);
   const [intento, reintentar] = useState(0);
@@ -26,10 +25,7 @@ export default function ListaRegalos() {
         if (!activo) return;
         actualizar(reservados);
         fallar(false);
-        if (reservados.includes(elegido)) {
-          elegir(null);
-          avisar('Alguien acaba de reservar ese regalo. Elegí otro de la lista.');
-        }
+
       } catch { if (activo) fallar(true); }
       finally { leyendo = false; }
     }
@@ -41,10 +37,10 @@ export default function ListaRegalos() {
       clearInterval(timer);
       document.removeEventListener('visibilitychange',cargar);
     };
-  },[abierto,guardando,intento,elegido]);
+  },[abierto,guardando,intento]);
 
   async function reservar({id,nombre}) {
-    guardar(true);
+    guardar(id);
     avisar('');
     try {
       const res = await fetch('/api/regalos',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -56,12 +52,12 @@ export default function ListaRegalos() {
     } catch {
       avisar('No pudimos confirmar tu reserva. Revisá la lista antes de volver a intentar.');
       fallar(true);
-    } finally { elegir(null); guardar(false); }
+    } finally { guardar(null); }
   }
 
   return <>
     <button className="action abrir-regalos" aria-haspopup="dialog" onClick={()=>{
-      actualizar(null); elegir(null); avisar(''); fallar(false); abrir(true);
+      actualizar(null); avisar(''); fallar(false); abrir(true);
       dialogo.current.showModal();
       dialogo.current.scrollTop=0;
     }}>Ver lista de regalos</button>
@@ -69,27 +65,24 @@ export default function ListaRegalos() {
       onClose={()=>abrir(false)} onCancel={e=>{if(guardando)e.preventDefault()}}>
       <div className="cabecera-regalos">
         <div><h2 id="titulo-regalos">Lista de regalos</h2>
-          <button disabled={guardando} onClick={()=>dialogo.current.close()}>Cerrar ×</button>
+          <button disabled={!!guardando} onClick={()=>dialogo.current.close()}>Cerrar ×</button>
         </div>
         <div aria-live="polite">
           {error ? <>No pudimos actualizar la lista. <button onClick={()=>reintentar(n=>n+1)}>Reintentar</button></>
-          : aviso || (ocupados===null ? 'Consultando disponibilidad…' :
+          : guardando ? 'Reservando…' : aviso || (ocupados===null ? 'Consultando disponibilidad…' :
             ocupados.length===regalos.length ? '¡Ya se reservaron todos los regalos!' :
-            'Elegí un regalo y confirmá para que quede tachado para todos. La reserva no realiza la compra.')}
+            'Marcá una casilla para reservar. La compra se hace por separado.')}
         </div>
       </div>
       {ocupados && <ul>{regalos.map(r=>{
-        const tomado=ocupados.includes(r.id);
+        const tomado=ocupados.includes(r.id) || guardando===r.id;
         return <li key={r.id}>
-          <div>{tomado ? <s>{r.nombre}</s> : r.nombre}
-            {r.url && <a href={r.url} target="_blank" rel="noreferrer">Ver producto ↗</a>}
-          </div>
-          {tomado ? <small>Reservado</small> : elegido===r.id ?
-            <div className="confirmar-regalo">
-              <button disabled={guardando} onClick={()=>elegir(null)}>Cancelar</button>
-              <button disabled={guardando||error} onClick={()=>reservar(r)}>{guardando?'Guardando…':'Confirmar reserva'}</button>
-            </div> :
-            <button disabled={guardando||error} aria-label={'Elegir '+r.nombre} onClick={()=>{avisar('');elegir(r.id)}}>Elegir</button>}
+          <label>
+            <input type="checkbox" checked={tomado} disabled={tomado || !!guardando || error}
+              onChange={()=>reservar(r)} />
+            <span>{r.nombre}</span>
+          </label>
+          {r.url && <a href={r.url} target="_blank" rel="noreferrer">Ver producto ↗</a>}
         </li>;
       })}</ul>}
     </dialog>
