@@ -5,6 +5,8 @@ import './lista-regalos.css';
 
 export default function ListaRegalos() {
   const dialogo = useRef(null);
+  const confirmacion = useRef(null);
+  const [pendiente, elegir] = useState(null);
   const [abierto, abrir] = useState(false);
   const [ocupados, actualizar] = useState(null);
   const [guardando, guardar] = useState(null);
@@ -39,6 +41,17 @@ export default function ListaRegalos() {
     };
   },[abierto,guardando,intento]);
 
+  useEffect(()=>{
+    if (!pendiente) return;
+    if (ocupados?.includes(pendiente.id) || error) {
+      confirmacion.current.close();
+      elegir(null);
+      if (!error) avisar('Ya reservaron «'+pendiente.nombre+'». Podés elegir otro regalo.');
+    } else if (!confirmacion.current.open) {
+      confirmacion.current.showModal();
+    }
+  },[pendiente,ocupados,error]);
+
   async function reservar({id,nombre}) {
     guardar(id);
     avisar('');
@@ -71,20 +84,32 @@ export default function ListaRegalos() {
           {error ? <>No pudimos actualizar la lista. <button onClick={()=>reintentar(n=>n+1)}>Reintentar</button></>
           : guardando ? 'Reservando…' : aviso || (ocupados===null ? 'Consultando disponibilidad…' :
             ocupados.length===regalos.length ? '¡Ya se reservaron todos los regalos!' :
-            'Marcá una casilla para reservar. La compra se hace por separado.')}
+            'Elegí un regalo y confirmá tu reserva.')}
         </div>
       </div>
       {ocupados && <ul>{regalos.map(r=>{
-        const tomado=ocupados.includes(r.id) || guardando===r.id;
+        const tomado=ocupados.includes(r.id);
         return <li key={r.id}>
           <label>
             <input type="checkbox" checked={tomado} disabled={tomado || !!guardando || error}
-              onChange={()=>reservar(r)} />
+              aria-haspopup="dialog" onChange={()=>elegir(r)} />
             <span>{r.nombre}</span>
           </label>
           {r.url && <a href={r.url} target="_blank" rel="noreferrer">Ver producto ↗</a>}
         </li>;
       })}</ul>}
+    </dialog>
+    <dialog className="confirmacion-regalo" ref={confirmacion} aria-labelledby="pregunta-regalo"
+      aria-describedby="detalle-regalo" onClose={()=>elegir(null)}>
+      <h2 id="pregunta-regalo">¿Estás seguro de que querés comprar «{pendiente?.nombre}» para Sofía y Nico?</h2>
+      <p id="detalle-regalo">Al confirmar, el regalo quedará reservado para vos. La compra se hace por separado.</p>
+      <div>
+        <button type="button" autoFocus onClick={()=>confirmacion.current.close()}>No</button>
+        <button type="button" disabled={!pendiente || !!guardando || error} onClick={()=>{
+          confirmacion.current.close();
+          reservar(pendiente);
+        }}>Sí</button>
+      </div>
     </dialog>
   </>;
 }

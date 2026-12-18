@@ -22,3 +22,15 @@
 .lista-regalos input:checked+span {color:#737170;text-decoration:line-through;text-decoration-thickness:1px}
 .tramo .lista-regalos li label:has(:disabled),.tramo .lista-regalos input[type=checkbox]:disabled {cursor:default}
 @media(max-height:480px){.cabecera-regalos {position:static}}
+
+.tramo .confirmacion-regalo {
+  position:fixed;inset:0;margin:auto;width:min(90vw,420px);max-height:90dvh;
+  border:0;border-radius:20px;padding:clamp(22px,5vw,36px);
+  background:var(--papel);text-align:center;box-shadow:0 16px 64px #24081140;
+}
+.confirmacion-regalo::backdrop {background:#24081188}
+.tramo .confirmacion-regalo h2 {font:600 clamp(25px,5vw,32px)/1.12 var(--editorial);color:var(--vino);text-wrap:balance}
+.tramo .confirmacion-regalo p {font:15px/1.55 var(--interfaz);margin:16px auto 24px}
+.confirmacion-regalo div {display:flex;gap:14px}
+.confirmacion-regalo button {flex:1;min-height:46px;border:1px solid var(--vino);border-radius:32px;color:var(--vino);font:600 16px var(--interfaz)}
+.confirmacion-regalo button:last-child {color:var(--papel);background:var(--vino)}
