@@ -82,7 +82,7 @@ function Consejos() {
     <button className="action" aria-haspopup="dialog" onClick={()=>dialogo.current.showModal()}>Tips y Notas</button>
     <dialog className="looks tips" ref={dialogo} aria-label="Tips y Notas" onKeyDown={e=>e.stopPropagation()} onTouchStart={e=>e.stopPropagation()} onTouchEnd={e=>e.stopPropagation()}>
       <div className="looks-bar"><h2>Tips y Notas</h2><button onClick={()=>dialogo.current.close()}>Cerrar ×</button></div>
-      <ul><li>{boda.puntualidad}</li><li>Queremos que disfrutes de esta fiesta al máximo, por eso decidimos que sea un evento sólo para adultos.</li><li>{boda.fechaLimiteAsistencia ? `Confirmá tu asistencia hasta el ${boda.fechaLimiteAsistencia}.` : 'Confirmá tu asistencia cuando puedas.'}</li><li>Llevar abrigo para disfrutar de los espacios exteriores.</li><li>Olvidarse de todo, y ¡¡¡a disfrutar!!!</li></ul>
+      <ul><li>{boda.puntualidad}</li><li>Queremos que disfrutes de esta fiesta al máximo, por eso decidimos que sea un evento sólo para adultos.</li><li>{boda.fechaLimiteAsistencia ? `Confirmá tu asistencia hasta el ${boda.fechaLimiteAsistencia}.` : 'Confirmá tu asistencia cuando puedas.'}</li><li>Olvidarse de todo, y ¡¡¡a disfrutar!!!</li></ul>
     </dialog>
   </>;
 }
@@ -92,11 +92,7 @@ function EjemplosVestimenta() {
     <button className="action" aria-haspopup="dialog" onClick={() => dialogo.current.showModal()}>Ver ejemplos</button>
     <dialog ref={dialogo} className="looks" aria-label="Ejemplos de elegante sport" onKeyDown={e=>e.stopPropagation()} onTouchStart={e=>e.stopPropagation()} onTouchEnd={e=>e.stopPropagation()}>
       <div className="looks-bar"><span>Elegante sport</span><button autoFocus onClick={() => dialogo.current.close()}>Cerrar ×</button></div>
-      <div className="ideas-ropa">
-        <p>Vestido terracota o mono bordó con accesorios dorados.</p>
-        <p>Traje verde salvia o blazer arena con pantalón gris y camisa rosa claro.</p>
-        <p>Por favor, evitá el azul y el blanco.</p>
-      </div>
+      <img className="looks-verano" src="/fotos/elegante-verano.webp" width="1024" height="1536" alt="Seis looks de verano: vestido terracota, traje oliva con camisa rosa, mono ciruela, blazer camel con pantalón negro, vestido verde y camisa bordó con pantalón topo."/>
     </dialog>
   </>
 }
@@ -150,7 +146,7 @@ export default function Home(){
  <Historia key="historia"/>,
  <Countdown key="b"/>,
  <div key="c" className="fechas-eventos">
-   <section><h2>Civil</h2><time dateTime="2027-02-16T10:30:00-03:00">{boda.civilFecha}</time><p>{boda.civilHorario}<br/><a className="mapa-civil" href={boda.civilMaps} target="_blank" rel="noreferrer">{boda.civilLugar} ↗</a></p></section>
+   <section><h2>Civil</h2><time dateTime="2027-02-16T10:30:00-03:00">{boda.civilFecha}</time><p>{boda.civilHorario}<br/>{boda.civilLugar}</p></section>
    <section><h2>Fiesta</h2><time dateTime={boda.fecha}>{boda.fechaLarga}</time><p>{boda.fiestaHorario}<br/>{boda.salon}</p></section>
    <div className="puntualidad"><p>{boda.puntualidad}</p><Consejos/></div>
  </div>,

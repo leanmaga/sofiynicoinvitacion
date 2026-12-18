@@ -254,12 +254,15 @@ main,.atmosfera {background:#f2e6df}
   opacity:.8;
 }
 @media(prefers-reduced-motion:no-preference) {
-  .tramo:nth-child(even)::after {animation:polvo-dorado 14s ease-in-out infinite alternate}
+  .tramo:nth-child(even)::after {animation:polvo-dorado 11s linear infinite}
 }
+/* Cada capa recorre una altura completa de su patrón para que el ciclo sea continuo. */
 @keyframes polvo-dorado {
-  0% {opacity:.62}
-  48% {opacity:1}
-  100% {opacity:.75;background-position:34px -64px,48px -12px,17px -22px,25px -74px}
+  0% {background-position:12px 0,60px 26px,4px 35px,35px 8px}
+  25% {background-position:29px -47.75px,37px -53.25px,16px 8.25px,21px -29.25px;opacity:1}
+  50% {background-position:12px -95.5px,60px -132.5px,4px -18.5px,35px -66.5px}
+  75% {background-position:-5px -143.25px,83px -211.75px,-8px -45.25px,49px -103.75px;opacity:.67}
+  100% {background-position:12px -191px,60px -291px,4px -72px,35px -141px}
 }
 .tramo .vestimenta strong {
   display:block;
@@ -345,16 +348,16 @@ main,.atmosfera {background:#f2e6df}
 .tramo .hashtag-fiesta strong {display:block;font:600 clamp(26px,6vw,36px)/1.4 var(--editorial);user-select:all}
 .tramo .hashtag-fiesta button {background:none;border:0;color:inherit;font:600 14px system-ui;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer}
 
-.fechas-eventos .mapa-civil {color:var(--vino);text-decoration:underline;text-underline-offset:4px}
+
 .tramo .ubicaciones {width:min(100%,580px);text-align:center}
 .ubicaciones > div + div {margin-top:clamp(24px,5vh,48px);padding-top:clamp(12px,3vh,32px);border-top:1px solid #701f3638}
 .tramo .ubicaciones .links {display:flex;justify-content:center;gap:12px}
 
 .fechas-eventos .puntualidad {grid-column:1/-1;text-align:center}
-.puntualidad p {font-style:italic;color:var(--papel)}
+.tramo .puntualidad p {font:italic 600 clamp(32px,5vw,48px)/1.15 var(--editorial);color:var(--papel);margin:14px auto 20px;text-wrap:balance}
 .tramo .alias-regalo {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 0;border-top:1px solid #ffe7bc66}
 .alias-regalo strong {user-select:all;overflow-wrap:anywhere}
 .tramo .alias-regalo .action {margin:0}
 .tramo .regalos [role=status] {display:block;min-height:2em;font:15px var(--interfaz)}
-.tramo .ideas-ropa {padding:20px;color:var(--tinta);background:var(--papel)}
+.looks .looks-verano {display:block;width:100%;height:auto;max-height:calc(90dvh - 66px);object-fit:contain;border-radius:6px}
 @media(max-width:520px){.tramo .alias-regalo {flex-direction:column}}
