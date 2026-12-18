@@ -3,7 +3,7 @@ import {useEffect, useRef, useState} from 'react';
 import './bienvenida.css';
 
 export const fotosHistoria = ['galeria1.jpg','galeria2.jpg','galeria3.jpg','galeria4.jpg','galeria5.JPG','galeria6.jpg','galeria7.jpg'];
-const imagenes = [...fotosHistoria, 'qr-fiesta.png', 'elegante-sport.webp', 'flores2.png', 'ramo%20de%20flores.png'];
+const imagenes = [...fotosHistoria, 'qr-fiesta.png', 'flores2.png', 'ramo%20de%20flores.png'];
 const total = imagenes.length + 1;
 
 export default function Bienvenida({video, entrar}) {

@@ -7,7 +7,9 @@ export const boda = {
  civilMaps: 'https://maps.app.goo.gl/biJiN7H1FJPst5hw8?g_st=aw',
  googleMaps: 'https://maps.app.goo.gl/7EKqeuwHuKUL1EW76?g_st=aw',
  waze: 'https://ul.waze.com/ul?place=ChIJ5wVOy7LBvJURbPjpA46JXE8&ll=-34.72343070%2C-58.70994170&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location',
- alias: '',
+ alias: ['nadiamagallanes', 'niconahuel.98'],
+ civilDireccion: 'Nuestra Señora del Buen Viaje 470, Morón',
+ fiestaDireccion: 'Picasso 11810, Pontevedra',
  fechaLimiteAsistencia: ''
 };
 
