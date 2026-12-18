@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import {boda} from './datos';
+import ListaRegalos from './lista-regalos';
 import Vals from './vals';
 import Alianza from './alianza';
 import Bienvenida, {fotosHistoria} from './bienvenida';
@@ -160,6 +161,7 @@ export default function Home(){
  </div>,
  <div key="d" className="regalos">
    <p>El mejor regalo es compartir la mesa con vos.</p>
+   <ListaRegalos/>
    <p>Si querés sumar un mimo para nuestra luna de miel, podés usar cualquiera de estos alias.</p>
    {boda.alias.map(alias=><div className="alias-regalo" key={alias}>
      <strong>{alias}</strong>
