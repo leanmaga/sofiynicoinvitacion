@@ -344,3 +344,8 @@ main,.atmosfera {background:#f2e6df}
 .tramo .hashtag-fiesta p {font-size:19px;margin:auto}
 .tramo .hashtag-fiesta strong {display:block;font:600 clamp(26px,6vw,36px)/1.4 var(--editorial);user-select:all}
 .tramo .hashtag-fiesta button {background:none;border:0;color:inherit;font:600 14px system-ui;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer}
+
+.fechas-eventos .mapa-civil {color:var(--vino);text-decoration:underline;text-underline-offset:4px}
+.tramo .ubicaciones {width:min(100%,580px);text-align:center}
+.ubicaciones > div + div {margin-top:clamp(24px,5vh,48px);padding-top:clamp(12px,3vh,32px);border-top:1px solid #701f3638}
+.tramo .ubicaciones .links {display:flex;justify-content:center;gap:12px}

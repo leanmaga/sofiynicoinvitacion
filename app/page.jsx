@@ -146,7 +146,7 @@ export default function Home(){
  <Historia key="historia"/>,
  <Countdown key="b"/>,
  <div key="c" className="fechas-eventos">
-   <section><h2>Civil</h2><time dateTime="2027-02-16T10:30:00-03:00">{boda.civilFecha}</time><p>{boda.civilHorario}<br/>{boda.civilLugar}</p></section>
+   <section><h2>Civil</h2><time dateTime="2027-02-16T10:30:00-03:00">{boda.civilFecha}</time><p>{boda.civilHorario}<br/><a className="mapa-civil" href={boda.civilMaps} target="_blank" rel="noreferrer">{boda.civilLugar} ↗</a></p></section>
    <section><h2>Fiesta</h2><time dateTime={boda.fecha}>{boda.fechaLarga}</time><p>{boda.fiestaHorario}<br/>{boda.salon}</p></section>
  </div>,
  <div key="d"><p>El mejor regalo es compartir la mesa con vos.</p>{boda.alias ? <>
@@ -158,7 +158,14 @@ export default function Home(){
    <small>Alias de ejemplo · No transferir</small>
  </>}</div>,
  <div key="e"><p>¿Qué canción te haría salir a la pista? Ayudanos a escribir la banda sonora de esa noche.</p><Formulario tipo="musica"/></div>,
- <div key="f"><p className="nombre-salon">{boda.salon}</p><div className="links"><a href={boda.googleMaps} target="_blank" rel="noreferrer">Google Maps ↗</a><a href={boda.waze} target="_blank" rel="noreferrer">Waze ↗</a></div></div>,
+ <div key="f" className="ubicaciones">
+   <div>
+     <p className="nombre-salon">{boda.civilLugar}</p>
+     <div className="links"><a href={boda.civilMaps} aria-label="Google Maps · Registro Civil de Morón" target="_blank" rel="noreferrer">Google Maps ↗</a></div>
+   </div>
+   <div>
+     <p className="nombre-salon">{boda.salon}</p><div className="links"><a aria-label="Google Maps · Quinta Serrano" href={boda.googleMaps} target="_blank" rel="noreferrer">Google Maps ↗</a><a href={boda.waze} target="_blank" rel="noreferrer">Waze ↗</a></div></div>
+ </div>,
  <div key="vestimenta" className="vestimenta"><span className="lazo" aria-hidden="true">◇</span><strong>Elegante sport</strong><p>Un toque de fiesta, algo que te haga sentir vos y zapatos con los que bailarías hasta la última canción.</p><EjemplosVestimenta/></div>,
  <div key="notas" className="nota-invitados"><p><strong>{boda.puntualidad}</strong></p><p>Si hay algo que debamos saber para que disfrutes la cena, contánoslo antes de la fiesta.</p><Consejos/></div>,
  <div key="fotos" className="album-fiesta">
