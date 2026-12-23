@@ -1,3 +1,4 @@
+import {base} from '../../../lib/datos.mjs';
 import {list, put} from '@vercel/blob';
 import {mkdir, readdir, writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -6,6 +7,15 @@ const prefix = 'regalos-sofi-nico/';
 const options = {access:'private', addRandomSuffix:false, allowOverwrite:false};
 
 export function almacen() {
+  if(process.env.MONGODB_URI) return {
+    async listar(){return (await base()).collection('reservas').distinct('_id')},
+    async reservar(id){
+      try {
+        await (await base()).collection('reservas').insertOne({_id:id,fecha:new Date()});
+        return true;
+      } catch(e){if(e.code===11000)return false;throw e}
+    }
+  };
   if (process.env.REGALOS_BACKEND === 'supabase') {
     const url = new URL('/rest/v1/reservas_sofi_nico', process.env.SUPABASE_URL);
     const key = process.env.SUPABASE_SECRET_KEY;

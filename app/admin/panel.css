@@ -1,0 +1,27 @@
+html:has(.gestion),body:has(.gestion){overflow:auto;height:auto;position:static;display:block}
+.gestion{--vino:#701f36;--borde:1px solid #e6d9d1;background:#faf6ef;min-height:100dvh;padding:clamp(16px,5vw,72px);color:#402730;font:15px/1.5 system-ui,sans-serif;text-align:left}
+.gestion h1,.gestion strong{display:block;font:500 clamp(42px,6vw,65px)/1.1 'Cormorant Garamond',serif;color:var(--vino);margin:4px 0 14px}
+.gestion small{font:600 11px system-ui;text-transform:uppercase;letter-spacing:.15em;color:var(--vino)}
+.gestion form{margin:0;max-width:none;font:inherit}
+.gestion a,.gestion button{display:inline-block;text-decoration:none;border:0;border-radius:28px;background:var(--vino);color:#fff;padding:12px 20px;font:600 14px system-ui}
+.gestion.acceso{display:grid;place-items:center;text-align:center}
+.gestion.acceso form,.totales>div,.gestion .tabla{background:#fffdfa;border:var(--borde);border-radius:18px}
+.gestion.acceso form{width:min(100%,400px);padding:clamp(22px,5vw,42px);box-shadow:0 20px 60px #4f1b2910}
+.gestion label{font:500 14px system-ui;margin:28px 0 18px}
+.gestion input{width:100%;font-size:18px;padding:12px;border:var(--borde);background:white;border-radius:8px;margin-top:8px}
+.gestion.acceso button{width:100%}
+.gestion .contenedor{max-width:1060px;margin:auto}
+.gestion .barra,.gestion nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.gestion .barra>div{margin-right:auto}
+.gestion .barra button,.gestion nav a{color:var(--vino);background:transparent;border:1px solid #701f3640}
+.gestion nav a[aria-current]{background:var(--vino);color:white}
+.gestion .totales{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+.gestion .totales>div{padding:18px;font-size:14px}
+.gestion strong{font-size:38px;margin:0 0 6px}
+.gestion .tabla{overflow:auto;margin-top:16px}
+.gestion table{width:100%;border-collapse:collapse;font:inherit}
+.gestion td,.gestion th{padding:14px 18px;overflow-wrap:anywhere;text-align:left}
+.gestion th{background:#f2e8df;color:var(--vino)}
+.gestion td{border-top:var(--borde)}
+.gestion p{font:14px/1.5 system-ui;margin:16px 0}
+@media(max-width:700px){.gestion .totales{grid-template-columns:1fr 1fr}.gestion .barra>div{width:100%}.gestion nav a{font-size:13px;padding:10px}.gestion td,.gestion th{padding:12px 8px;font-size:13px}.gestion .totales>div{padding:13px}}
