@@ -35,7 +35,7 @@ function ParejaLocal({vals, tarjeta}) {
     const nodo = panel.current;
     let renderer;
     try { renderer = new THREE.WebGLRenderer({alpha:true,antialias:true}); } catch { return; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio * 1.5,2));
     nodo.appendChild(renderer.domElement);
     const escena = new THREE.Scene(), camara = new THREE.PerspectiveCamera(32,1,.1,20);
     camara.position.set(0,1.5,3.9);
@@ -134,7 +134,13 @@ export default function Vals({tarjeta, variante}) {
       const angosto = contenedor.clientWidth < 1050;
       const base = angosto ? .082 : .58;
       const altura = reposo.matches ? base : base - (angosto ? .065 : .32) * cruce;
-      nodo.style.transform = `translate3d(${ancho * lado}px,${alto * altura}px,0)`;
+      const inicio = Math.max(0, 1 - contenedor.scrollTop / (contenedor.clientHeight * .85));
+      const x = ancho * (lado + (.5 - lado) * inicio);
+      const escala = 1 + inicio * (Math.min(1.65, contenedor.clientHeight * .31 / nodo.offsetHeight) - 1);
+      const pista = Math.max(510,contenedor.clientHeight) * .765 - nodo.offsetHeight / 2;
+      const y = alto * altura + (pista - alto * altura) * inicio;
+      contenedor.classList.toggle('en-jardin', inicio > .6);
+      nodo.style.transform = `translate3d(${x}px,${y}px,0) scale(${escala})`;
     }
     function medir() {
       // Las entradas de Motion transforman las fotos sin alterar su posición de diseño.

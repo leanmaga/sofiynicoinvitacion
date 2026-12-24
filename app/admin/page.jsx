@@ -1,3 +1,4 @@
+import Eliminar from './Eliminar';
 import {autorizado} from './auth';
 import {informe} from './informe';
 import './panel.css';
@@ -6,7 +7,7 @@ export const metadata={title:'Administración · Sofi y Nico',robots:{index:fals
 export const dynamic='force-dynamic';
 
 export default async function Admin({searchParams}){
-  const {error,vista}=await searchParams;
+  const {error,vista,borrado}=await searchParams;
   if(!await autorizado())return <div className="gestion acceso">
     <form method="post" action="/admin/sesion">
       <small>20 · 02 · 2027</small>
@@ -36,10 +37,11 @@ export default async function Admin({searchParams}){
       </div>
       <nav aria-label="Listados">{hojas.map((h,i)=><a key={h.titulo} aria-current={h===actual?'page':undefined}
         href={'/admin?vista='+['asistencia','regalos','musica'][i]}>{h.titulo}</a>)}</nav>
+      {borrado && <p role="status">{borrado==='ok'?'Se eliminó el envío.':borrado==='ausente'?'El registro ya no está disponible.':'No se pudo eliminar. Volvé a intentar.'}</p>}
       <div className="tabla"><table aria-label={actual.titulo}>
-        <thead><tr>{actual.columnas.map(c=><th key={c}>{c}</th>)}</tr></thead>
-        <tbody>{actual.filas.map((fila,i)=><tr key={i}>{fila.map((v,j)=><td key={j}>{v}</td>)}</tr>)}
-        {!actual.filas.length && <tr><td colSpan={actual.columnas.length}>Todavía no hay respuestas.</td></tr>}</tbody>
+        <thead><tr>{actual.columnas.map(c=><th key={c}>{c}</th>)}{actual.tipo && <th>Acción</th>}</tr></thead>
+        <tbody>{actual.filas.map((fila,i)=><tr key={actual.ids?.[i]??i}>{fila.map((v,j)=><td key={j}>{v}</td>)}{actual.ids?.[i] && <td><Eliminar tipo={actual.tipo} id={actual.ids[i]} fila={fila}/></td>}</tr>)}
+        {!actual.filas.length && <tr><td colSpan={actual.columnas.length+Number(!!actual.tipo)}>Todavía no hay respuestas.</td></tr>}</tbody>
       </table></div>
       <p>Horarios de Argentina · Se muestra cada envío por separado.</p>
     </>}

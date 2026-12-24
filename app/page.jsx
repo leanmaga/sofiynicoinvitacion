@@ -46,12 +46,20 @@ function Portada({cover,video,abriendo,abrir}){
    <span className="firma">Sofi <span className="ampersand">&amp;</span> Nico</span><span className="leyenda">Nuestro casamiento</span>
    <span className="abrir">Abrir la invitación →</span></span></span></button></div>
 }function HeroBoda({heading}) {
-  return <div className="hero-invitacion">
+  return <div className="jardin">
+    <div className="luciernagas" aria-hidden="true">
+      {Array.from({length:34},(_,i)=><i key={i} style={{
+        left:((i*37+4)%99)+'%',top:((i*53+2)%93)+'%',
+        animationDelay:-(i%13)+'s',animationDuration:(6+i%7)+'s'
+      }}/>)}
+    </div>
+    <div className="promesa">
     <p className="leyenda">Nos casamos</p>
     <h1 ref={heading} tabIndex={-1}>Sofi <span className="ampersand">&amp;</span> Nico</h1>
     <time dateTime={boda.fecha}>{boda.fechaLarga}</time>
     <p>Te elijo hoy y por el resto de mi vida.</p>
-    <a href="#seccion-1">Nuestra historia ↓</a>
+    <a href="#seccion-1">Nuestra historia <span aria-hidden="true">↓</span></a>
+    </div>
   </div>;
 }
 function Historia(){

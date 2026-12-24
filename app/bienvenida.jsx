@@ -4,7 +4,7 @@ import './bienvenida.css';
 
 export const fotosHistoria = ['galeria1.jpg','galeria2.jpg','galeria3.jpg','galeria4.jpg','galeria5.JPG','galeria6.jpg','galeria7.jpg'];
 const imagenes = [...fotosHistoria, 'qr-fiesta.png', 'elegante-verano.webp', 'flores2.png', 'ramo%20de%20flores.png'];
-const total = imagenes.length + 1;
+const total = imagenes.length + 2;
 
 export default function Bienvenida({video, entrar}) {
   const audio = useRef(null);
@@ -44,7 +44,8 @@ export default function Bienvenida({video, entrar}) {
       });
       sumar();
     }
-    const tareas = imagenes.map(async nombre => {
+    const jardin = matchMedia("(orientation: portrait)").matches ? "jardin-vertical.webp" : "jardin.webp";
+    const tareas = [...imagenes,jardin].map(async nombre => {
       const imagen = new Image();
       imagen.src = '/fotos/' + nombre;
       await imagen.decode();
