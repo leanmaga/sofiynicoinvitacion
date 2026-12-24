@@ -132,7 +132,7 @@ function Formulario({tipo}){
    const faltan=avisos.filter(a=>!resultado.aceptados?.includes(a.destino));
    mostrar(faltan);
    set(tipo==='musica'?'¡Anotamos tu canción!':avisos.length&&!faltan.length
-     ?'¡Gracias! Guardamos tu respuesta y WhatsApp aceptó los dos avisos.'
+     ?'¡Gracias! Guardamos tu respuesta y WhatsApp aceptó el aviso para Sofi.'
      :'¡Gracias! Guardamos tu respuesta.');
    if(!faltan.length)ventana?.close();
    else if(ventana && !ventana.closed){
@@ -146,7 +146,7 @@ function Formulario({tipo}){
    <button className="action" disabled={enviando}>{tipo==='musica'?'Enviar canción':'Confirmar respuesta'}</button>
    <span role="status">{estado}</span>
    {pendientes.length>0 && <div className="avisos-confirmacion">
-     {pendientes.length===2?'Para avisarles a los dos, tocá Enviar en el chat de Sofi y después abrí el de Nico y enviá el mensaje.':'Falta un aviso. Abrí el chat y tocá Enviar.'}
+     Para avisarle a Sofi, tocá «Enviar» en WhatsApp.
      {pendientes.map(a=><a key={a.destino} href={a.url} target="_blank" rel="noreferrer">WhatsApp de {a.destino} ↗</a>)}
    </div>}
  </form>;
