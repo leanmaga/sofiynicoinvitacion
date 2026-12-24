@@ -1,4 +1,3 @@
-import {contactos} from './avisos.mjs';
 export const boda = {
  modeloPareja: '',
  fecha: '2027-02-20T18:00:00-03:00', fechaCorta: '20 · 02 · 2027', fechaLarga: '20 de febrero de 2027',
@@ -11,7 +10,6 @@ export const boda = {
  alias: ['nadiamagallanes', 'niconahuel.98'],
  civilDireccion: 'Nuestra Señora del Buen Viaje 470, Morón',
  fiestaDireccion: 'Picasso 11810, Pontevedra',
- telefonoSofi: contactos[0].telefono,
  fechaLimiteAsistencia: ''
 };
 

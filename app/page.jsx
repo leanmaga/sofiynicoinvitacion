@@ -2,7 +2,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {boda} from './datos';
 import ListaRegalos from './lista-regalos';
-import {avisosPara} from './avisos.mjs';
 import Vals from './vals';
 import Alianza from './alianza';
 import Bienvenida, {fotosHistoria} from './bienvenida';
@@ -101,54 +100,34 @@ function EjemplosVestimenta() {
 function Countdown(){const [now,set]=useState(null);useEffect(()=>{set(Date.now());const id=setInterval(()=>set(Date.now()),1000);return()=>clearInterval(id)},[]);const s=Math.max(0,Math.floor((Date.parse(boda.fecha)-(now??Date.parse(boda.fecha)))/1000));return <div className="count">{[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map((n,i)=><div key={i}><strong>{now===null?'—':String(n).padStart(2,'0')}</strong><small>{['días','horas','min','seg'][i]}</small></div>)}</div>}
 function Formulario({tipo}){
  const [estado,set]=useState('');
- const [pendientes,mostrar]=useState([]);
  const enviando=estado==='Enviando…';
  async function enviar(e){
    e.preventDefault();
    if(enviando)return;
    const form=e.currentTarget;
    const datos={tipo,...Object.fromEntries(new FormData(form))};
-   const avisos=avisosPara(datos);
    set('Enviando…');
-   mostrar([]);
-   let ventana;
-   if(avisos.length){
-     try {
-       ventana=window.open('about:blank','_blank');
-       if(ventana){ventana.opener=null;ventana.document.body.textContent='Guardando tu confirmación…'}
-     } catch {ventana?.close();ventana=null}
-   }
    let resultado;
    try{
      const r=await fetch('/api/respuestas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)});
      if(!r.ok)throw Error();
      resultado=await r.json();
    }catch{
-     ventana?.close();
+
      set('No se pudo guardar. Volvé a intentar.');
      return;
    }
    form.reset();
-   const faltan=avisos.filter(a=>!resultado.aceptados?.includes(a.destino));
-   mostrar(faltan);
-   set(tipo==='musica'?'¡Anotamos tu canción!':avisos.length&&!faltan.length
-     ?'¡Gracias! Guardamos tu respuesta y WhatsApp aceptó el aviso para Sofi.'
-     :'¡Gracias! Guardamos tu respuesta.');
-   if(!faltan.length)ventana?.close();
-   else if(ventana && !ventana.closed){
-     try{ventana.location.replace(faltan[0].url)}catch{ventana.close()}
-   }
+   set(tipo==='musica'?'¡Anotamos tu canción!':'¡Gracias! Guardamos tu respuesta.');
+   if(resultado.whatsapp) window.location.assign(resultado.whatsapp);
  }
  return <form onSubmit={enviar}>
    <label>Tu nombre<input name="nombre" maxLength={200} placeholder="Ej. Sofi González" required disabled={enviando}/></label>
    {tipo==='musica'?<label>Canción y artista<input name="detalle" maxLength={200} placeholder="Ej. Perfect — Ed Sheeran" required disabled={enviando}/></label>
      :<label>Tu respuesta<select name="detalle" disabled={enviando}><option>Voy a estar</option><option>No puedo ir</option></select></label>}
-   <button className="action" disabled={enviando}>{tipo==='musica'?'Enviar canción':'Confirmar respuesta'}</button>
+   <button className="action" disabled={enviando}>{tipo==='musica'?'Enviar canción':'Enviar respuesta'}</button>
    <span role="status">{estado}</span>
-   {pendientes.length>0 && <div className="avisos-confirmacion">
-     Para avisarle a Sofi, tocá «Enviar» en WhatsApp.
-     {pendientes.map(a=><a key={a.destino} href={a.url} target="_blank" rel="noreferrer">WhatsApp de {a.destino} ↗</a>)}
-   </div>}
+
  </form>;
 }
 export default function Home(){
@@ -237,10 +216,7 @@ export default function Home(){
     <Hashtag/>
   </div>,
  <div key="asistencia"><p>Esperamos tu confirmación. ¡Nos hace mucha ilusión compartirlo con vos!</p><Formulario tipo="asistencia"/>
-   <a className="contacto-sofi" href={'https://wa.me/'+boda.telefonoSofi.replace(/\D/g,'')+'?text='+encodeURIComponent('¡Hola, Sofi! Te escribo por la confirmación de asistencia al casamiento.')} target="_blank" rel="noreferrer">
-     Escribile a Sofi por WhatsApp
-     <span>{boda.telefonoSofi}</span>
-   </a>
+
    <footer><strong className="final-firma">Sofi y Nico</strong>{variante === 'chibi' && <p className="credito-modelo"><a href="https://sketchfab.com/3d-models/pareja-de-novios-chibi-a61973cd37844bc691739fa2574edc59">Pareja de novios chibi</a> de <a href="https://sketchfab.com/cesar.ruizdiaz">cesar.ruizdiaz</a> en Sketchfab</p>}</footer></div>
  ];
  return <main className="invitacion-scroll">

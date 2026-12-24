@@ -1,4 +1,4 @@
-import {notificar} from './whatsapp.mjs';
+import {whatsappPara} from '../../avisos.mjs';
 import {base} from '../../../lib/datos.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -22,6 +22,5 @@ export async function POST(request) {
    await mkdir(dir,{recursive:true});
    await writeFile(path.join(dir,archivo),respuesta,{flag:'wx'});
  }
- const aceptados=await notificar({tipo,nombre,detalle}).catch(()=>[]);
- return Response.json({ok:true,aceptados});
+ return Response.json({ok:true,whatsapp:whatsappPara({tipo,nombre,detalle})});
 }
