@@ -185,7 +185,7 @@ export default function Home(){
  <div key="f" className="ubicaciones">
    <div>
      <p className="nombre-salon">{boda.civilLugar}</p><p>{boda.civilDireccion}</p>
-     <div className="links"><a href={boda.civilMaps} aria-label="Google Maps · Registro Civil de Morón" target="_blank" rel="noreferrer">Google Maps ↗</a></div>
+     <div className="links"><a href={boda.civilMaps} aria-label="Google Maps · Registro Civil de Morón" target="_blank" rel="noreferrer">Google Maps ↗</a><a href={boda.civilWaze} aria-label="Waze · Registro Civil de Morón" target="_blank" rel="noreferrer">Waze ↗</a></div>
    </div>
    <div>
      <p className="nombre-salon">{boda.salon}</p><p>{boda.fiestaDireccion}</p><div className="links"><a aria-label="Google Maps · Quinta Serrano" href={boda.googleMaps} target="_blank" rel="noreferrer">Google Maps ↗</a><a href={boda.waze} target="_blank" rel="noreferrer">Waze ↗</a></div></div>
