@@ -26,6 +26,8 @@ html:has(.gestion),body:has(.gestion){overflow:auto;height:auto;position:static;
 .gestion p{font:14px/1.5 system-ui;margin:16px 0}
 @media(max-width:700px){.gestion .totales{grid-template-columns:1fr 1fr}.gestion .barra>div{width:100%}.gestion nav a{font-size:13px;padding:10px}.gestion td,.gestion th{padding:12px 8px;font-size:13px}.gestion .totales>div{padding:13px}}
 .gestion button.quitar {color:var(--vino);background:transparent;border:1px solid #701f3640;padding:10px 12px}
+.gestion button.papelera {display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%}
+.gestion button.papelera:is(:hover,:focus-visible) {background:#701f3615}
 .gestion .aviso-borrar {margin:auto;width:min(92vw,420px);border:var(--borde);border-radius:18px;background:#fffaf3;color:#402730;padding:24px;overflow-wrap:anywhere}
 .aviso-borrar::backdrop {background:#250d19a6}
 .gestion .aviso-borrar h2 {font:600 30px/1.1 'Cormorant Garamond',serif;color:var(--vino)}
