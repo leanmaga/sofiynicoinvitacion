@@ -185,6 +185,10 @@ export default function Home(){
     <Hashtag/>
   </div>,
  <div key="asistencia"><p>Esperamos tu confirmación. ¡Nos hace mucha ilusión compartirlo con vos!</p><Formulario tipo="asistencia"/>
+   <a className="contacto-sofi" href={'https://wa.me/'+boda.telefonoSofi.replace(/\D/g,'')+'?text='+encodeURIComponent('¡Hola, Sofi! Te escribo por la confirmación de asistencia al casamiento.')} target="_blank" rel="noreferrer">
+     Escribile a Sofi por WhatsApp
+     <span>{boda.telefonoSofi}</span>
+   </a>
    <footer><strong className="final-firma">Sofi y Nico</strong>{variante === 'chibi' && <p className="credito-modelo"><a href="https://sketchfab.com/3d-models/pareja-de-novios-chibi-a61973cd37844bc691739fa2574edc59">Pareja de novios chibi</a> de <a href="https://sketchfab.com/cesar.ruizdiaz">cesar.ruizdiaz</a> en Sketchfab</p>}</footer></div>
  ];
  return <main className="invitacion-scroll">

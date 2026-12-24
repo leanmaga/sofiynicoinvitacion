@@ -10,6 +10,7 @@ export const boda = {
  alias: ['nadiamagallanes', 'niconahuel.98'],
  civilDireccion: 'Nuestra Señora del Buen Viaje 470, Morón',
  fiestaDireccion: 'Picasso 11810, Pontevedra',
+ telefonoSofi: '+54 9 11 6437-0302',
  fechaLimiteAsistencia: ''
 };
 

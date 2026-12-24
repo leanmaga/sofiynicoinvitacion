@@ -361,3 +361,19 @@ main,.atmosfera {background:#f2e6df}
 .tramo .regalos [role=status] {display:block;min-height:2em;font:15px var(--interfaz)}
 .looks .looks-verano {display:block;width:100%;height:auto;max-height:calc(90dvh - 66px);object-fit:contain;border-radius:6px}
 @media(max-width:520px){.tramo .alias-regalo {flex-direction:column}}
+
+.tramo .contacto-sofi {
+  display:inline-flex;
+  flex-direction:column;
+  gap:4px;
+  margin:0 auto 26px;
+  padding:12px 22px;
+  border:1px solid #e9bec7;
+  border-radius:32px;
+  color:var(--papel);
+  font:600 15px/1.35 var(--interfaz);
+  text-decoration:none;
+  text-align:center;
+}
+.contacto-sofi span {font-weight:400;letter-spacing:.04em}
+.contacto-sofi:is(:hover,:focus-visible) {background:#ffffff18}
