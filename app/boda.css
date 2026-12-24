@@ -129,9 +129,11 @@ main,.atmosfera {background:#f2e6df}
 
 @media(max-width:700px){
   .tramo {padding-inline:clamp(18px,6vw,42px)}
-  .recuerdos::before,.marca-recuerdo {left:10px}
+  .recuerdos {--eje-vals:clamp(36px,11vw,58px)}
+  .recuerdos::before,.marca-recuerdo {left:var(--eje-vals)}
+  .recuerdos::before {background:#fff4e9}
   .recuerdos li,.recuerdos li:nth-child(even) {justify-content:flex-end}
-  .recuerdos button {width:calc(100% - 40px);max-width:440px}
+  .recuerdos button {width:calc(100% - var(--eje-vals) - clamp(54px,16vw,80px));max-width:440px}
   .recuerdos li {padding-block:18px}
 
   .tramo.pagina-0 {padding:0}
@@ -146,6 +148,7 @@ main,.atmosfera {background:#f2e6df}
 
 .pareja-vals {position:fixed;top:0;left:0;z-index:4;pointer-events:none;width:clamp(115px,24vw,340px);max-width:32svh;aspect-ratio:1;will-change:transform;filter:drop-shadow(0 6px 5px #60453733)}
 .pareja-vals iframe,.pareja-vals .figura-local {display:block;width:100%;height:100%;border:0;background:transparent}
+@media(max-width:700px){.pareja-vals {width:clamp(126px,34vw,182px)}}
 .credito-modelo {font:13px/1.5 var(--interfaz)}
 .credito-modelo a {color:inherit;text-decoration:underline}
 

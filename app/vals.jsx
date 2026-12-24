@@ -29,14 +29,16 @@ function ParejaLocal({tarjeta}) {
       objeto.traverse(m => {m.geometry?.dispose(); for(const mat of [].concat(m.material || [])) { mat.map?.dispose(); mat.dispose(); }});
     }
     const reposo = matchMedia('(prefers-reduced-motion: reduce)');
-    function dibujar(t = 0) {
+    const movil = matchMedia('(max-width:700px)');
+    function dibujar(t = performance.now()) {
       inicio ??= t;
       const tiempo = reposo.matches ? 0 : (t-inicio)/1000;
       const compas = tiempo * Math.PI;
       bailarines?.animar(tiempo);
-      baile.rotation.y = bailarines ? .2 : .32 * Math.sin(compas / 3) + 2*Math.PI*THREE.MathUtils.smootherstep(tiempo % 12, 6, 11);
-      baile.rotation.z = .036 * Math.sin(compas);
-      baile.position.x = .065 * Math.sin(compas);
+      baile.rotation.y = movil.matches ? compas / 5 + .08 * Math.sin(compas)
+        : bailarines ? .2 : .32 * Math.sin(compas / 3) + 2*Math.PI*THREE.MathUtils.smootherstep(tiempo % 12, 6, 11);
+      baile.rotation.z = (movil.matches ? .015 : .036) * Math.sin(compas);
+      baile.position.x = movil.matches ? 0 : .065 * Math.sin(compas);
       baile.position.y = .026 * Math.sin(compas)**2;
       renderer.render(escena,camara);
     }
@@ -117,12 +119,14 @@ export default function Vals({tarjeta, variante}) {
     const contenedor = tarjeta.current;
     const papel = contenedor.querySelector('.papel-continuo');
     const cuenta = papel.querySelector('[data-seccion="2"]');
+    const linea = papel.querySelector('.recuerdos');
+    const movil = matchMedia('(max-width:700px)');
     const paradas = Array.from(papel.children).flatMap(seccion => {
       const fotos = seccion.querySelectorAll('.recuerdos li');
       return fotos.length ? Array.from(fotos) : [seccion];
     });
     let centros = [];
-    let ancho = 0, alto = 0;
+    let ancho = 0, alto = 0, eje = 0;
     function ubicar() {
       const distanciaCuenta = cuenta.getBoundingClientRect().top - contenedor.getBoundingClientRect().bottom;
       setVisible(distanciaCuenta > 0);
@@ -142,14 +146,16 @@ export default function Vals({tarjeta, variante}) {
       const cruce = Math.sin(Math.PI * fase) ** 2;
       const angosto = contenedor.clientWidth < 1050;
       const base = angosto ? .082 : .58;
-      const altura = reposo.matches ? base : base - (angosto ? .065 : .32) * cruce;
-      const x = ancho * (lado + (.5 - lado) * inicio);
+      const altura = movil.matches ? .55 : reposo.matches ? base : base - (angosto ? .065 : .32) * cruce;
+      const destino = movil.matches ? eje - nodo.offsetWidth / 2 : ancho * lado;
+      const x = destino + (ancho / 2 - destino) * inicio;
       const escala = 1 + inicio * (Math.min(1.65, contenedor.clientHeight * .31 / nodo.offsetHeight) - 1);
       const pista = Math.max(510,contenedor.clientHeight) * .765 - nodo.offsetHeight / 2;
       const y = alto * altura + (pista - alto * altura) * inicio;
       nodo.style.transform = `translate3d(${x}px,${y}px,0) scale(${escala})`;
     }
     function medir() {
+      eje = linea.getBoundingClientRect().left + parseFloat(getComputedStyle(linea,'::before').left);
       // Las entradas de Motion transforman las fotos sin alterar su posición de diseño.
       centros = paradas.map(el => {
         let y = el.offsetHeight / 2;
