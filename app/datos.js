@@ -1,5 +1,5 @@
 export const boda = {
- modeloPareja: '',
+ modeloPareja: '/modelos/novios.glb',
  fecha: '2027-02-20T18:00:00-03:00', fechaCorta: '20 · 02 · 2027', fechaLarga: '20 de febrero de 2027',
  civilFecha: '16 de febrero de 2027', civilLugar: 'Registro Civil de Morón', civilHorario: '10:30 h',
  salon: 'Quinta Serrano', fiestaHorario: '18:00 h',
