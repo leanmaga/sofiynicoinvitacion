@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {boda} from './datos';
 import ListaRegalos from './lista-regalos';
+import {avisosPara} from './avisos.mjs';
 import Vals from './vals';
 import Alianza from './alianza';
 import Bienvenida, {fotosHistoria} from './bienvenida';
@@ -98,7 +99,58 @@ function EjemplosVestimenta() {
   </>
 }
 function Countdown(){const [now,set]=useState(null);useEffect(()=>{set(Date.now());const id=setInterval(()=>set(Date.now()),1000);return()=>clearInterval(id)},[]);const s=Math.max(0,Math.floor((Date.parse(boda.fecha)-(now??Date.parse(boda.fecha)))/1000));return <div className="count">{[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map((n,i)=><div key={i}><strong>{now===null?'—':String(n).padStart(2,'0')}</strong><small>{['días','horas','min','seg'][i]}</small></div>)}</div>}
-function Formulario({tipo}){const [estado,set]=useState('');async function enviar(e){e.preventDefault();const form=e.currentTarget;set('Enviando…');try{const r=await fetch('/api/respuestas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo,...Object.fromEntries(new FormData(form))})});if(!r.ok)throw Error();form.reset();set(tipo==='musica'?'¡Anotamos tu canción!':'¡Gracias! Guardamos tu respuesta.')}catch{set('No se pudo guardar. Volvé a intentar.')}}return <form onSubmit={enviar}><label>Tu nombre<input name="nombre" maxLength={200} placeholder="Ej. Sofi González" required/></label>{tipo==='musica'?<label>Canción y artista<input name="detalle" maxLength={200} placeholder="Ej. Perfect — Ed Sheeran" required/></label>:<label>Tu respuesta<select name="detalle"><option>Voy a estar</option><option>No puedo ir</option></select></label>}<button className="action" disabled={estado==='Enviando…'}>{tipo==='musica'?'Enviar canción':'Confirmar respuesta'}</button><span role="status">{estado}</span></form>}
+function Formulario({tipo}){
+ const [estado,set]=useState('');
+ const [pendientes,mostrar]=useState([]);
+ const enviando=estado==='Enviando…';
+ async function enviar(e){
+   e.preventDefault();
+   if(enviando)return;
+   const form=e.currentTarget;
+   const datos={tipo,...Object.fromEntries(new FormData(form))};
+   const avisos=avisosPara(datos);
+   set('Enviando…');
+   mostrar([]);
+   let ventana;
+   if(avisos.length){
+     try {
+       ventana=window.open('about:blank','_blank');
+       if(ventana){ventana.opener=null;ventana.document.body.textContent='Guardando tu confirmación…'}
+     } catch {ventana?.close();ventana=null}
+   }
+   let resultado;
+   try{
+     const r=await fetch('/api/respuestas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)});
+     if(!r.ok)throw Error();
+     resultado=await r.json();
+   }catch{
+     ventana?.close();
+     set('No se pudo guardar. Volvé a intentar.');
+     return;
+   }
+   form.reset();
+   const faltan=avisos.filter(a=>!resultado.aceptados?.includes(a.destino));
+   mostrar(faltan);
+   set(tipo==='musica'?'¡Anotamos tu canción!':avisos.length&&!faltan.length
+     ?'¡Gracias! Guardamos tu respuesta y WhatsApp aceptó los dos avisos.'
+     :'¡Gracias! Guardamos tu respuesta.');
+   if(!faltan.length)ventana?.close();
+   else if(ventana && !ventana.closed){
+     try{ventana.location.replace(faltan[0].url)}catch{ventana.close()}
+   }
+ }
+ return <form onSubmit={enviar}>
+   <label>Tu nombre<input name="nombre" maxLength={200} placeholder="Ej. Sofi González" required disabled={enviando}/></label>
+   {tipo==='musica'?<label>Canción y artista<input name="detalle" maxLength={200} placeholder="Ej. Perfect — Ed Sheeran" required disabled={enviando}/></label>
+     :<label>Tu respuesta<select name="detalle" disabled={enviando}><option>Voy a estar</option><option>No puedo ir</option></select></label>}
+   <button className="action" disabled={enviando}>{tipo==='musica'?'Enviar canción':'Confirmar respuesta'}</button>
+   <span role="status">{estado}</span>
+   {pendientes.length>0 && <div className="avisos-confirmacion">
+     {pendientes.length===2?'Para avisarles a los dos, tocá Enviar en el chat de Sofi y después abrí el de Nico y enviá el mensaje.':'Falta un aviso. Abrí el chat y tocá Enviar.'}
+     {pendientes.map(a=><a key={a.destino} href={a.url} target="_blank" rel="noreferrer">WhatsApp de {a.destino} ↗</a>)}
+   </div>}
+ </form>;
+}
 export default function Home(){
  const [variante,setVariante]=useState('vals');
  useEffect(()=>{setVariante(new URLSearchParams(window.location.search).get('pareja') === 'chibi' ? 'chibi' : 'vals')},[]);

@@ -377,3 +377,6 @@ main,.atmosfera {background:#f2e6df}
 }
 .contacto-sofi span {font-weight:400;letter-spacing:.04em}
 .contacto-sofi:is(:hover,:focus-visible) {background:#ffffff18}
+
+.avisos-confirmacion {margin-top:14px;border-top:1px solid #701f3626;padding-top:14px;font:15px/1.5 var(--interfaz)}
+.avisos-confirmacion a {display:block;padding:12px;margin-top:10px;border:1px solid var(--vino);border-radius:28px;color:var(--vino);text-align:center;font-weight:600}
